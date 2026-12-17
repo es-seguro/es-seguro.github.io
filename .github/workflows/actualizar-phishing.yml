@@ -1,0 +1,67 @@
+name: Actualizar base de phishing
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Descargar y guardar lista verificada
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          url = "https://data.phishtank.com/data/online-valid.json"
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "EsSeguro/1.0"}
+          )
+
+          with urllib.request.urlopen(request, timeout=120) as response:
+              data = json.load(response)
+
+          if not isinstance(data, list) or not data:
+              raise RuntimeError("Respuesta no válida de PhishTank")
+
+          records = [
+              {
+                  "id": item.get("phish_id"),
+                  "url": item.get("url"),
+                  "detail": item.get("phish_detail_url")
+              }
+              for item in data
+              if item.get("verified") == "yes"
+              and item.get("online") == "yes"
+              and item.get("url")
+          ]
+
+          if not records:
+              raise RuntimeError("No hay registros verificados")
+
+          Path("data").mkdir(exist_ok=True)
+          Path("data/phishtank.json").write_text(
+              json.dumps(records, ensure_ascii=False),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/phishtank.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar base de phishing"
+            git push
+          fi
