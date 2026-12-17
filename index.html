@@ -92,7 +92,7 @@ font-size:13px
 <button class="analyze" onclick="analyze()">🔍 Analizar mensaje</button>
 
 <button class="clear" onclick="clearMessage()">🗑️ Borrar mensaje</button>
-
+<button class="clear" onclick="sharePage()">📲 Compartir ¿Es Seguro?</button>
 <div id="result"></div>
 
 </div>
@@ -105,7 +105,24 @@ Nunca compartas contraseñas ni códigos.
 </footer>
 
 <script>
+function sharePage(){
 
+const url="https://es-seguro.github.io/";
+const text="🛡️ ¿Es Seguro? Comprobá mensajes sospechosos antes de hacer clic.";
+
+if(navigator.share){
+navigator.share({
+title:"¿Es Seguro?",
+text:text,
+url:url
+});
+}else{
+navigator.clipboard.writeText(url).then(()=>{
+alert("¡Enlace copiado! Ya podés compartirlo.");
+});
+}
+
+  }
 function clearMessage(){
 document.getElementById("message").value="";
 const result=document.getElementById("result");
