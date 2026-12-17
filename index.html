@@ -9,54 +9,45 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
 margin:0;
 font-family:Arial,sans-serif;
 background:#f1f5f9;
-color:#172033;
+color:#172033
 }
-
 header{
 background:#102b46;
 color:white;
 text-align:center;
-padding:30px 15px;
+padding:30px 15px
 }
-
 header h1{margin:0;font-size:30px}
 header p{color:#d5e5f3}
-
 main{
 max-width:550px;
 margin:25px auto;
-padding:15px;
+padding:15px
 }
-
 .card,.privacy{
 background:white;
 padding:22px;
 border-radius:16px;
 box-shadow:0 5px 20px #0001;
-margin-bottom:20px;
+margin-bottom:20px
 }
-
 h2{color:#102b46}
-
 textarea,input{
 width:100%;
 padding:14px;
 border:1px solid #ccd5df;
 border-radius:10px;
 font-size:16px;
-font-family:Arial,sans-serif;
+font-family:Arial,sans-serif
 }
-
 textarea{
 height:140px;
-resize:vertical;
+resize:vertical
 }
-
 button{
 width:100%;
 padding:15px;
@@ -65,61 +56,43 @@ border-radius:10px;
 font-size:16px;
 font-weight:bold;
 margin-top:12px;
-cursor:pointer;
+cursor:pointer
 }
-
-button:focus-visible,input:focus-visible,textarea:focus-visible{
+button:focus-visible,input:focus-visible,
+textarea:focus-visible{
 outline:3px solid #60a5fa;
-outline-offset:2px;
+outline-offset:2px
 }
-
 .analyze{background:#087e59;color:white}
 .clear{background:#e2e8f0;color:#172033}
-
-#messageResult,#linkResult{
+.result{
 display:none;
 margin-top:20px;
 padding:16px;
 border-radius:10px;
 line-height:1.6;
-overflow-wrap:anywhere;
+overflow-wrap:anywhere
 }
-
 .low{background:#e8f5ed;border-left:5px solid #16834a}
 .medium{background:#fff4d6;border-left:5px solid #d69b00}
 .high{background:#fff0e8;border-left:5px solid #d04432}
-
-.level{
-font-size:20px;
-font-weight:bold;
-}
-
-.result ul{padding-left:22px}
-
-.result small{
-display:block;
-margin-top:15px;
-}
-
+.level{font-size:20px;font-weight:bold}
 .privacy{
 font-size:14px;
-line-height:1.6;
+line-height:1.6
 }
-
 .privacy h2{font-size:19px}
-
 footer{
 text-align:center;
 color:#64748b;
 padding:25px;
 font-size:13px;
-line-height:1.6;
+line-height:1.6
 }
-
 .separator{
 border:0;
 border-top:1px solid #e2e8f0;
-margin:25px 0;
+margin:25px 0
 }
 </style>
 </head>
@@ -133,18 +106,13 @@ margin:25px 0;
 
 <main>
 
-<!-- ANALIZADOR DE MENSAJES -->
-
 <section class="card">
 
 <h2>📩 Analizá un mensaje</h2>
-
 <p>Pegá un mensaje sospechoso de WhatsApp, SMS o correo.</p>
 
-<textarea
-id="message"
-placeholder="Pegá tu mensaje aquí..."
-></textarea>
+<textarea id="message"
+placeholder="Pegá tu mensaje aquí..."></textarea>
 
 <button class="analyze" onclick="analyzeMessage()">
 🔍 Analizar mensaje
@@ -158,19 +126,14 @@ placeholder="Pegá tu mensaje aquí..."
 
 <hr class="separator">
 
-<!-- ANALIZADOR DE ENLACES -->
-
 <h2>🔗 Analizá un enlace</h2>
-
 <p>Pegá una dirección web que quieras comprobar antes de abrirla.</p>
 
-<input
-id="linkInput"
+<input id="linkInput"
 type="text"
 inputmode="url"
 autocomplete="off"
-placeholder="https://ejemplo.com"
->
+placeholder="https://ejemplo.com">
 
 <button class="analyze" onclick="analyzeLink()">
 🔍 Analizar enlace
@@ -188,23 +151,16 @@ placeholder="https://ejemplo.com"
 
 </section>
 
-<!-- PRIVACIDAD -->
-
 <section class="privacy">
-
 <h2>🔒 Tu privacidad es importante</h2>
-
 <p>
 El análisis se realiza directamente en tu navegador.
-No enviamos el contenido que pegás a otras personas
-ni a servidores externos.
+No enviamos el contenido que pegás a servidores externos.
 </p>
-
 <p>
-Por seguridad, evitá ingresar contraseñas, códigos
-de verificación, datos bancarios o información personal.
+Por seguridad, evitá ingresar contraseñas, códigos de
+verificación, datos bancarios o información personal.
 </p>
-
 </section>
 
 </main>
@@ -212,15 +168,13 @@ de verificación, datos bancarios o información personal.
 <footer>
 ¿Es seguro? ofrece orientación automática.
 No garantiza detectar todas las estafas.
-
 <br><br>
-
 Nunca compartas contraseñas ni códigos de verificación.
 </footer>
 
 <script>
 
-// PATRONES DE MENSAJES SOSPECHOSOS
+// SEÑALES DE MENSAJES SOSPECHOSOS
 
 const patterns=[
 {
@@ -265,20 +219,30 @@ points:1
 }
 ];
 
+// ACORTADORES CONOCIDOS
+
 const shortened=[
-"bit.ly",
-"tinyurl.com",
-"t.co",
-"is.gd",
-"cutt.ly",
-"ow.ly",
-"rebrand.ly",
-"shorturl.at",
-"rb.gy",
-"tiny.cc"
+"bit.ly","tinyurl.com","t.co","is.gd",
+"cutt.ly","ow.ly","rebrand.ly","shorturl.at",
+"rb.gy","tiny.cc"
 ];
 
-// ANALIZAR UN MENSAJE
+// MARCAS Y DOMINIOS OFICIALES DE REFERENCIA
+
+const brands=[
+{brand:"google",domains:["google.com"]},
+{brand:"paypal",domains:["paypal.com"]},
+{brand:"facebook",domains:["facebook.com"]},
+{brand:"instagram",domains:["instagram.com"]},
+{brand:"whatsapp",domains:["whatsapp.com"]},
+{brand:"apple",domains:["apple.com"]},
+{brand:"microsoft",domains:["microsoft.com"]},
+{brand:"netflix",domains:["netflix.com"]},
+{brand:"amazon",domains:["amazon.com"]},
+{brand:"mercadopago",domains:["mercadopago.com","mercadolibre.com"]}
+];
+
+// ANALIZAR MENSAJE
 
 function analyzeMessage(){
 
@@ -286,9 +250,7 @@ const msg=document.getElementById("message").value.toLowerCase();
 const result=document.getElementById("messageResult");
 
 if(!msg.trim()){
-showResult(result,"medium","⚠️ Falta el mensaje",[
-"Primero pegá un mensaje para analizar."
-]);
+showEmpty(result,"Primero pegá un mensaje para analizar.");
 return;
 }
 
@@ -308,21 +270,19 @@ if(links.length){
 reasons.push("El mensaje contiene enlaces. Verificá el dominio antes de abrirlos.");
 }
 
-const urlReasons=new Set();
+const seen=new Set();
 
 links.forEach(link=>{
-const analysis=inspectUrl(link);
+const data=inspectUrl(link);
 
-analysis.reasons.forEach(reason=>{
-urlReasons.add(reason);
+data.reasons.forEach(item=>{
+if(!seen.has(item.text)){
+seen.add(item.text);
+reasons.push(item.text);
+score+=item.points;
+}
 });
 });
-
-urlReasons.forEach(reason=>{
-reasons.push(reason);
-});
-
-score+=urlReasons.size*2;
 
 displayAnalysis(result,score,reasons);
 
@@ -342,12 +302,11 @@ link.replace(/[.,!?;:)\]}]+$/g,"")
 
 }
 
-// COMPROBAR UN ENLACE
+// ANALIZAR ESTRUCTURA DE UN ENLACE
 
 function inspectUrl(value){
 
 let reasons=[];
-
 let clean=value.trim();
 
 if(clean.startsWith("www.")){
@@ -359,6 +318,7 @@ clean="https://"+clean;
 let url;
 
 try{
+
 url=new URL(clean);
 
 if(!["http:","https:"].includes(url.protocol)){
@@ -373,48 +333,114 @@ throw new Error("Dominio inválido");
 
 return {
 valid:false,
-reasons:["No se pudo interpretar correctamente la dirección web."]
+reasons:[{
+text:"No se pudo interpretar correctamente la dirección web.",
+points:2
+}]
 };
 
 }
 
 const host=url.hostname.toLowerCase();
 
-const ipPattern=/^\d{1,3}(\.\d{1,3}){3}$/;
-
-if(ipPattern.test(host)){
-reasons.push("El enlace utiliza una dirección IP en lugar de un dominio.");
+function add(text,points){
+reasons.push({text,points});
 }
+
+// DIRECCIONES IP
+
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
+add("El enlace utiliza una dirección IP en lugar de un dominio.",3);
+}
+
+// ACORTADORES
 
 if(shortened.some(domain=>
 host===domain || host.endsWith("."+domain)
 )){
-reasons.push("El enlace utiliza un acortador y oculta su destino final.");
+add("El enlace utiliza un acortador y oculta su destino final.",3);
 }
+
+// CARACTERES ESPECIALES
 
 if(host.includes("xn--") || /[^\x00-\x7F]/.test(host)){
-reasons.push("El dominio utiliza caracteres especiales que podrían imitar otro sitio.");
+add("El dominio utiliza caracteres especiales que podrían imitar otro sitio.",3);
 }
+
+// DATOS DE ACCESO
 
 if(url.username || url.password){
-reasons.push("El enlace contiene datos de acceso dentro de la dirección.");
+add("El enlace contiene datos de acceso dentro de la dirección.",4);
 }
+
+// HTTP
 
 if(url.protocol==="http:"){
-reasons.push("El enlace no utiliza HTTPS. La conexión no está cifrada.");
+add("El enlace no utiliza HTTPS. La conexión no está cifrada.",2);
 }
+
+// DOMINIOS DE EJEMPLO
+
+if(host.endsWith(".example")){
+add("El dominio utiliza una terminación reservada para ejemplos, no para sitios públicos normales.",3);
+}
+
+// MUCHOS SUBDOMINIOS
 
 if(host.split(".").length>=5){
-reasons.push("El dominio tiene muchos subdominios. Revisá cuidadosamente su dirección.");
+add("El dominio tiene muchos subdominios. Revisá cuidadosamente su dirección.",1);
 }
+
+// PUERTOS
 
 if(url.port && !["80","443"].includes(url.port)){
-reasons.push("El enlace utiliza un puerto poco habitual.");
+add("El enlace utiliza un puerto poco habitual.",1);
 }
 
+// CARACTERES CODIFICADOS
+
 if(/%[0-9a-f]{2}/i.test(url.pathname)){
-reasons.push("La dirección contiene caracteres codificados. Revisá el destino.");
+add("La dirección contiene caracteres codificados. Revisá el destino.",1);
 }
+
+// PALABRAS SOSPECHOSAS EN EL DOMINIO
+
+const suspiciousWords=[
+"premio","regalo","ganador","bono",
+"verificar","seguridad","bloqueo",
+"soporte","urgente","cuenta","banco",
+"actualizar","reclamar","gratis"
+];
+
+const labels=host.split(".");
+
+const suspicious=labels.some(label=>
+suspiciousWords.some(word=>label.includes(word))
+);
+
+if(suspicious){
+add("El dominio contiene palabras que suelen utilizarse en mensajes engañosos.",3);
+}
+
+// POSIBLE SUPLANTACIÓN DE MARCAS
+
+const normalized=host.replace(/[^a-z0-9]/g,"");
+
+brands.forEach(item=>{
+
+if(normalized.includes(item.brand)){
+
+const official=item.domains.some(domain=>
+host===domain || host.endsWith("."+domain)
+);
+
+if(!official){
+add("El dominio menciona una marca conocida, pero no coincide con sus dominios oficiales de referencia. Podría intentar suplantarla.",4);
+}
+
+}
+
+});
 
 return {
 valid:true,
@@ -424,7 +450,7 @@ reasons:reasons
 
 }
 
-// ANALIZAR UN ENLACE INDEPENDIENTE
+// ANALIZAR ENLACE INDEPENDIENTE
 
 function analyzeLink(){
 
@@ -432,30 +458,30 @@ const value=document.getElementById("linkInput").value.trim();
 const result=document.getElementById("linkResult");
 
 if(!value){
-showResult(result,"medium","⚠️ Falta el enlace",[
-"Pegá una dirección web para analizar."
-]);
+showEmpty(result,"Pegá una dirección web para analizar.");
 return;
 }
 
-const analysis=inspectUrl(value);
+const data=inspectUrl(value);
 
-if(!analysis.valid){
-showResult(result,"high","⚠️ Dirección no válida",analysis.reasons);
+if(!data.valid){
+showResult(result,"high","⚠️ Dirección no válida",data.reasons.map(x=>x.text));
 return;
 }
 
 let score=0;
 
-score+=analysis.reasons.length*2;
+data.reasons.forEach(item=>{
+score+=item.points;
+});
 
-const reasons=[...analysis.reasons];
+let reasons=data.reasons.map(item=>item.text);
 
 if(reasons.length===0){
 reasons.push("No encontramos señales sospechosas en la estructura visible del enlace.");
 }
 
-reasons.push("Dominio detectado: "+analysis.host);
+reasons.push("Dominio detectado: "+data.host);
 
 displayAnalysis(result,score,reasons);
 
@@ -465,23 +491,19 @@ displayAnalysis(result,score,reasons);
 
 function displayAnalysis(result,score,reasons){
 
-let level;
 let className;
 let heading;
 let recommendation;
 
 if(score>=5){
-level="ALTO";
 className="high";
 heading="⚠️ Riesgo alto";
-recommendation="No hagas clic ni compartas datos. Verificá el mensaje o enlace mediante un canal oficial.";
+recommendation="No hagas clic ni compartas datos. Verificá el mensaje o sitio mediante un canal oficial.";
 }else if(score>=2){
-level="MEDIO";
 className="medium";
 heading="⚠️ Riesgo medio";
 recommendation="Tené precaución. Comprobá quién envió el mensaje y verificá el sitio por separado.";
 }else{
-level="BAJO";
 className="low";
 heading="ℹ️ Riesgo bajo";
 recommendation="No encontramos señales evidentes de peligro. Esto no garantiza que el mensaje o enlace sea seguro.";
@@ -497,7 +519,9 @@ title.textContent=heading;
 result.appendChild(title);
 
 const label=document.createElement("p");
-label.innerHTML="<strong>Señales encontradas:</strong>";
+const strong=document.createElement("strong");
+strong.textContent="Señales encontradas:";
+label.appendChild(strong);
 result.appendChild(label);
 
 const list=document.createElement("ul");
@@ -511,36 +535,34 @@ list.appendChild(li);
 result.appendChild(list);
 
 const advice=document.createElement("p");
-const strong=document.createElement("strong");
-strong.textContent="Recomendación: ";
-advice.appendChild(strong);
+const adviceStrong=document.createElement("strong");
+adviceStrong.textContent="Recomendación: ";
+advice.appendChild(adviceStrong);
 advice.appendChild(document.createTextNode(recommendation));
 result.appendChild(advice);
 
 const note=document.createElement("small");
-note.textContent="Resultado orientativo. No es una verificación definitiva de seguridad. El análisis se realiza mediante reglas automáticas.";
+note.textContent="Resultado orientativo. No es una verificación definitiva de seguridad. El análisis se realiza mediante reglas automáticas, sin consultar bases de datos externas.";
 result.appendChild(note);
 
 }
 
 // RESULTADO PARA CAMPOS VACÍOS
 
-function showResult(result,className,title,reasons){
+function showEmpty(result,message){
 
-result.className="result "+className;
+result.className="result medium";
 result.style.display="block";
 result.replaceChildren();
 
-const heading=document.createElement("div");
-heading.className="level";
-heading.textContent=title;
-result.appendChild(heading);
+const title=document.createElement("div");
+title.className="level";
+title.textContent="⚠️ Falta información";
+result.appendChild(title);
 
-reasons.forEach(reason=>{
 const p=document.createElement("p");
-p.textContent=reason;
+p.textContent=message;
 result.appendChild(p);
-});
 
 }
 
@@ -549,7 +571,6 @@ result.appendChild(p);
 function clearMessage(){
 
 document.getElementById("message").value="";
-
 const result=document.getElementById("messageResult");
 result.style.display="none";
 result.replaceChildren();
@@ -561,19 +582,17 @@ result.replaceChildren();
 function clearLink(){
 
 document.getElementById("linkInput").value="";
-
 const result=document.getElementById("linkResult");
 result.style.display="none";
 result.replaceChildren();
 
 }
 
-// COMPARTIR PÁGINA
+// COMPARTIR
 
 async function sharePage(){
 
 const url="https://es-seguro.github.io/";
-
 const text="🛡️ ¿Es seguro? Comprobá mensajes y enlaces sospechosos antes de hacer clic.";
 
 try{
@@ -602,6 +621,5 @@ alert("No se pudo compartir. Podés copiar el enlace manualmente: "+url);
 }
 
 </script>
-
 </body>
 </html>
