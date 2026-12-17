@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,97 +7,32 @@
 <meta name="theme-color" content="#102b46">
 <meta name="description" content="Analizá mensajes y enlaces sospechosos antes de hacer clic.">
 <title>¿Es seguro?</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f1f5f9;
-color:#172033
-}
-header{
-background:#102b46;
-color:white;
-text-align:center;
-padding:30px 15px
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b46;color:white;text-align:center;padding:30px 15px}
 header h1{margin:0;font-size:30px}
 header p{color:#d5e5f3}
-main{
-max-width:550px;
-margin:25px auto;
-padding:15px
-}
-.card,.privacy{
-background:white;
-padding:22px;
-border-radius:16px;
-box-shadow:0 5px 20px #0001;
-margin-bottom:20px
-}
+main{max-width:550px;margin:25px auto;padding:15px}
+.card,.privacy{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 20px #0001;margin-bottom:20px}
 h2{color:#102b46}
-textarea,input{
-width:100%;
-padding:14px;
-border:1px solid #ccd5df;
-border-radius:10px;
-font-size:16px;
-font-family:Arial,sans-serif
-}
-textarea{
-height:140px;
-resize:vertical
-}
-button{
-width:100%;
-padding:15px;
-border:0;
-border-radius:10px;
-font-size:16px;
-font-weight:bold;
-margin-top:12px;
-cursor:pointer
-}
-button:focus-visible,input:focus-visible,
-textarea:focus-visible{
-outline:3px solid #60a5fa;
-outline-offset:2px
-}
+textarea,input{width:100%;padding:14px;border:1px solid #ccd5df;border-radius:10px;font-size:16px;font-family:Arial,sans-serif}
+textarea{height:140px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 .analyze{background:#087e59;color:white}
 .clear{background:#e2e8f0;color:#172033}
-.result{
-display:none;
-margin-top:20px;
-padding:16px;
-border-radius:10px;
-line-height:1.6;
-overflow-wrap:anywhere
-}
+.result{display:none;margin-top:20px;padding:16px;border-radius:10px;line-height:1.6;overflow-wrap:anywhere}
 .low{background:#e8f5ed;border-left:5px solid #16834a}
 .medium{background:#fff4d6;border-left:5px solid #d69b00}
 .high{background:#fff0e8;border-left:5px solid #d04432}
 .level{font-size:20px;font-weight:bold}
-.privacy{
-font-size:14px;
-line-height:1.6
-}
+.privacy{font-size:14px;line-height:1.6}
 .privacy h2{font-size:19px}
-footer{
-text-align:center;
-color:#64748b;
-padding:25px;
-font-size:13px;
-line-height:1.6
-}
-.separator{
-border:0;
-border-top:1px solid #e2e8f0;
-margin:25px 0
-}
+footer{text-align:center;color:#64748b;padding:25px;font-size:13px;line-height:1.6}
+.separator{border:0;border-top:1px solid #e2e8f0;margin:25px 0}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -105,64 +41,30 @@ margin:25px 0
 </header>
 
 <main>
-
 <section class="card">
-
 <h2>📩 Analizá un mensaje</h2>
 <p>Pegá un mensaje sospechoso de WhatsApp, SMS o correo.</p>
-
-<textarea id="message"
-placeholder="Pegá tu mensaje aquí..."></textarea>
-
-<button class="analyze" onclick="analyzeMessage()">
-🔍 Analizar mensaje
-</button>
-
-<button class="clear" onclick="clearMessage()">
-🗑️ Borrar mensaje
-</button>
-
+<textarea id="message" placeholder="Pegá tu mensaje aquí..."></textarea>
+<button class="analyze" onclick="analyzeMessage()">🔍 Analizar mensaje</button>
+<button class="clear" onclick="clearMessage()">🗑️ Borrar mensaje</button>
 <div id="messageResult" class="result" aria-live="polite"></div>
 
 <hr class="separator">
 
 <h2>🔗 Analizá un enlace</h2>
 <p>Pegá una dirección web que quieras comprobar antes de abrirla.</p>
-
-<input id="linkInput"
-type="text"
-inputmode="url"
-autocomplete="off"
-placeholder="https://ejemplo.com">
-
-<button class="analyze" onclick="analyzeLink()">
-🔍 Analizar enlace
-</button>
-
-<button class="clear" onclick="clearLink()">
-🗑️ Borrar enlace
-</button>
-
+<input id="linkInput" type="text" inputmode="url" autocomplete="off" placeholder="https://ejemplo.com">
+<button class="analyze" onclick="analyzeLink()">🔍 Analizar enlace</button>
+<button class="clear" onclick="clearLink()">🗑️ Borrar enlace</button>
 <div id="linkResult" class="result" aria-live="polite"></div>
-
-<button class="clear" onclick="sharePage()">
-📲 Compartir ¿Es seguro?
-</button>
-
+<button class="clear" onclick="sharePage()">📲 Compartir ¿Es seguro?</button>
 </section>
 
 <section class="privacy">
 <h2>🔒 Tu privacidad es importante</h2>
-<p>
-El análisis se realiza directamente en tu navegador.
-No enviamos el contenido que pegás a servidores externos.
-</p>
-<p>
-Por seguridad, evitá ingresar contraseñas, códigos de
-verificación, datos bancarios o información personal.
-</p>
+<p>El análisis del mensaje y del enlace se realiza directamente en tu navegador. No enviamos el contenido que pegás a servidores externos. Para comparar enlaces, tu navegador descarga una lista pública de sitios de phishing.</p>
+<p>Por seguridad, evitá ingresar contraseñas, códigos de verificación, datos bancarios o información personal.</p>
 </section>
-
 </main>
 
 <footer>
@@ -175,60 +77,21 @@ Nunca compartas contraseñas ni códigos de verificación.
 <script>
 
 // SEÑALES DE MENSAJES SOSPECHOSOS
-
 const patterns=[
-{
-regex:/urgente|inmediatamente|última oportunidad|hoy mismo|actúa ahora|actuá ahora/,
-reason:"Utiliza presión o urgencia.",
-points:1
-},
-{
-regex:/contraseña|clave|código de verificación|pin|código sms/,
-reason:"Menciona contraseñas o códigos de acceso.",
-points:3
-},
-{
-regex:/premio|ganaste|sorteo|regalo gratis|fuiste seleccionado/,
-reason:"Promete premios o beneficios inesperados.",
-points:2
-},
-{
-regex:/transferencia|depositá|paga ahora|pagá ahora|pago inmediato|envía dinero|enviá dinero/,
-reason:"Solicita dinero o una transferencia.",
-points:3
-},
-{
-regex:/bloqueada|suspendida|cuenta bloqueada|será cerrada|será suspendida/,
-reason:"Advierte sobre un supuesto bloqueo de cuenta.",
-points:2
-},
-{
-regex:/datos bancarios|tarjeta de crédito|número de tarjeta/,
-reason:"Solicita información financiera.",
-points:3
-},
-{
-regex:/verificá tu cuenta|verifica tu cuenta|confirmá tu identidad|confirma tu identidad/,
-reason:"Solicita verificar una cuenta o identidad.",
-points:2
-},
-{
-regex:/hacé clic|haga clic|ingresá aquí|ingresa aquí|entrar aquí/,
-reason:"Invita a ingresar mediante un enlace.",
-points:1
-}
+{regex:/urgente|inmediatamente|última oportunidad|hoy mismo|actúa ahora|actuá ahora/,reason:"Utiliza presión o urgencia.",points:1},
+{regex:/contraseña|clave|código de verificación|pin|código sms/,reason:"Menciona contraseñas o códigos de acceso.",points:3},
+{regex:/premio|ganaste|sorteo|regalo gratis|fuiste seleccionado/,reason:"Promete premios o beneficios inesperados.",points:2},
+{regex:/transferencia|depositá|paga ahora|pagá ahora|pago inmediato|envía dinero|enviá dinero/,reason:"Solicita dinero o una transferencia.",points:3},
+{regex:/bloqueada|suspendida|cuenta bloqueada|será cerrada|será suspendida/,reason:"Advierte sobre un supuesto bloqueo de cuenta.",points:2},
+{regex:/datos bancarios|tarjeta de crédito|número de tarjeta/,reason:"Solicita información financiera.",points:3},
+{regex:/verificá tu cuenta|verifica tu cuenta|confirmá tu identidad|confirma tu identidad/,reason:"Solicita verificar una cuenta o identidad.",points:2},
+{regex:/hacé clic|haga clic|ingresá aquí|ingresa aquí|entrar aquí/,reason:"Invita a ingresar mediante un enlace.",points:1}
 ];
 
 // ACORTADORES CONOCIDOS
-
-const shortened=[
-"bit.ly","tinyurl.com","t.co","is.gd",
-"cutt.ly","ow.ly","rebrand.ly","shorturl.at",
-"rb.gy","tiny.cc"
-];
+const shortened=["bit.ly","tinyurl.com","t.co","is.gd","cutt.ly","ow.ly","rebrand.ly","shorturl.at","rb.gy","tiny.cc"];
 
 // MARCAS Y DOMINIOS OFICIALES DE REFERENCIA
-
 const brands=[
 {brand:"google",domains:["google.com"]},
 {brand:"paypal",domains:["paypal.com"]},
@@ -243,9 +106,7 @@ const brands=[
 ];
 
 // ANALIZAR MENSAJE
-
 function analyzeMessage(){
-
 const msg=document.getElementById("message").value.toLowerCase();
 const result=document.getElementById("messageResult");
 
@@ -274,7 +135,6 @@ const seen=new Set();
 
 links.forEach(link=>{
 const data=inspectUrl(link);
-
 data.reasons.forEach(item=>{
 if(!seen.has(item.text)){
 seen.add(item.text);
@@ -285,27 +145,17 @@ score+=item.points;
 });
 
 displayAnalysis(result,score,reasons);
-
 }
 
 // EXTRAER ENLACES
-
 function extractLinks(text){
-
 const regex=/(?:https?:\/\/|www\.)[^\s<>"']+|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi;
-
 const matches=text.match(regex)||[];
-
-return [...new Set(matches.map(link=>
-link.replace(/[.,!?;:)\]}]+$/g,"")
-))];
-
+return [...new Set(matches.map(link=>link.replace(/[.,!?;:)\]}]+$/g,""))];
 }
 
 // ANALIZAR ESTRUCTURA DE UN ENLACE
-
 function inspectUrl(value){
-
 let reasons=[];
 let clean=value.trim();
 
@@ -318,19 +168,15 @@ clean="https://"+clean;
 let url;
 
 try{
-
 url=new URL(clean);
 
 if(!["http:","https:"].includes(url.protocol)){
 throw new Error("Protocolo no permitido");
 }
-
 if(!url.hostname || !url.hostname.includes(".")){
 throw new Error("Dominio inválido");
 }
-
 }catch(e){
-
 return {
 valid:false,
 reasons:[{
@@ -338,7 +184,6 @@ text:"No se pudo interpretar correctamente la dirección web.",
 points:2
 }]
 };
-
 }
 
 const host=url.hostname.toLowerCase();
@@ -348,98 +193,70 @@ reasons.push({text,points});
 }
 
 // DIRECCIONES IP
-
 if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
 add("El enlace utiliza una dirección IP en lugar de un dominio.",3);
 }
 
 // ACORTADORES
-
-if(shortened.some(domain=>
-host===domain || host.endsWith("."+domain)
-)){
+if(shortened.some(domain=>host===domain || host.endsWith("."+domain))){
 add("El enlace utiliza un acortador y oculta su destino final.",3);
 }
 
 // CARACTERES ESPECIALES
-
 if(host.includes("xn--") || /[^\x00-\x7F]/.test(host)){
 add("El dominio utiliza caracteres especiales que podrían imitar otro sitio.",3);
 }
 
 // DATOS DE ACCESO
-
 if(url.username || url.password){
 add("El enlace contiene datos de acceso dentro de la dirección.",4);
 }
 
 // HTTP
-
 if(url.protocol==="http:"){
 add("El enlace no utiliza HTTPS. La conexión no está cifrada.",2);
 }
 
 // DOMINIOS DE EJEMPLO
-
 if(host.endsWith(".example")){
 add("El dominio utiliza una terminación reservada para ejemplos, no para sitios públicos normales.",3);
 }
 
 // MUCHOS SUBDOMINIOS
-
 if(host.split(".").length>=5){
 add("El dominio tiene muchos subdominios. Revisá cuidadosamente su dirección.",1);
 }
 
 // PUERTOS
-
 if(url.port && !["80","443"].includes(url.port)){
 add("El enlace utiliza un puerto poco habitual.",1);
 }
 
 // CARACTERES CODIFICADOS
-
 if(/%[0-9a-f]{2}/i.test(url.pathname)){
 add("La dirección contiene caracteres codificados. Revisá el destino.",1);
 }
 
 // PALABRAS SOSPECHOSAS EN EL DOMINIO
-
-const suspiciousWords=[
-"premio","regalo","ganador","bono",
-"verificar","seguridad","bloqueo",
-"soporte","urgente","cuenta","banco",
-"actualizar","reclamar","gratis"
-];
+const suspiciousWords=["premio","regalo","ganador","bono","verificar","seguridad","bloqueo","soporte","urgente","cuenta","banco","actualizar","reclamar","gratis"];
 
 const labels=host.split(".");
-
-const suspicious=labels.some(label=>
-suspiciousWords.some(word=>label.includes(word))
-);
+const suspicious=labels.some(label=>suspiciousWords.some(word=>label.includes(word)));
 
 if(suspicious){
 add("El dominio contiene palabras que suelen utilizarse en mensajes engañosos.",3);
 }
 
 // POSIBLE SUPLANTACIÓN DE MARCAS
-
 const normalized=host.replace(/[^a-z0-9]/g,"");
 
 brands.forEach(item=>{
-
 if(normalized.includes(item.brand)){
-
-const official=item.domains.some(domain=>
-host===domain || host.endsWith("."+domain)
-);
-
+const official=item.domains.some(domain=>host===domain || host.endsWith("."+domain));
 if(!official){
 add("El dominio menciona una marca conocida, pero no coincide con sus dominios oficiales de referencia. Podría intentar suplantarla.",4);
 }
-
 }
-
 });
 
 return {
@@ -447,12 +264,19 @@ valid:true,
 host:host,
 reasons:reasons
 };
-
 }
 
-// ANALIZAR ENLACE INDEPENDIENTE
+// NORMALIZAR DIRECCIONES PARA COMPARAR
+function normalizeUrl(value){
+const input=value.trim();
+const url=new URL(/^https?:\/\//i.test(input)?input:"https://"+input);
+url.hash="";
+url.hostname=url.hostname.toLowerCase();
+return url.href.replace(/\/$/,"");
+}
 
-function analyzeLink(){
+// ANALIZAR ENLACE Y CONSULTAR PHISHTANK
+async function analyzeLink(){
 
 const value=document.getElementById("linkInput").value.trim();
 const result=document.getElementById("linkResult");
@@ -465,15 +289,12 @@ return;
 const data=inspectUrl(value);
 
 if(!data.valid){
-showResult(result,"high","⚠️ Dirección no válida",data.reasons.map(x=>x.text));
+displayAnalysis(result,5,data.reasons.map(item=>item.text));
 return;
 }
 
 let score=0;
-
-data.reasons.forEach(item=>{
-score+=item.points;
-});
+data.reasons.forEach(item=>score+=item.points);
 
 let reasons=data.reasons.map(item=>item.text);
 
@@ -485,12 +306,74 @@ reasons.push("Dominio detectado: "+data.host);
 
 displayAnalysis(result,score,reasons);
 
+// CONSULTAR BASE PÚBLICA DE PHISHTANK
+const status=document.createElement("p");
+status.textContent="🔄 Consultando la base pública de phishing...";
+result.appendChild(status);
+
+try{
+
+const response=await fetch("./data/phishtank.json");
+
+if(!response.ok){
+throw new Error("No se pudo consultar la base.");
+}
+
+const records=await response.json();
+
+if(!Array.isArray(records)){
+throw new Error("La respuesta no tiene el formato esperado.");
+}
+
+const analyzed=normalizeUrl(value);
+
+const found=records.some(item=>{
+try{
+return normalizeUrl(item.url)===analyzed;
+}catch(error){
+return false;
+}
+});
+
+status.textContent="";
+
+const databaseResult=document.createElement("p");
+const strong=document.createElement("strong");
+
+if(found){
+strong.textContent="🚨 ALERTA: Coincidencia en PhishTank.";
+databaseResult.appendChild(strong);
+databaseResult.appendChild(document.createTextNode(" Esta dirección figura en la base de sitios de phishing verificados y activos. No la abras ni ingreses datos."));
+
+const matching=records.find(item=>{
+try{return normalizeUrl(item.url)===analyzed;}catch(error){return false;}
+});
+
+if(matching && matching.detail){
+const link=document.createElement("a");
+link.href=matching.detail;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent=" Ver informe de PhishTank";
+databaseResult.appendChild(link);
+}
+
+}else{
+strong.textContent="ℹ️ Sin coincidencias en PhishTank.";
+databaseResult.appendChild(strong);
+databaseResult.appendChild(document.createTextNode(" No encontramos esta dirección en la lista consultada. Esto no garantiza que sea segura."));
+}
+
+result.appendChild(databaseResult);
+
+}catch(error){
+status.textContent="⚠️ No se pudo consultar la base de PhishTank. El análisis habitual sigue disponible.";
+}
+
 }
 
 // MOSTRAR RESULTADOS
-
 function displayAnalysis(result,score,reasons){
-
 let className;
 let heading;
 let recommendation;
@@ -525,7 +408,6 @@ label.appendChild(strong);
 result.appendChild(label);
 
 const list=document.createElement("ul");
-
 [...new Set(reasons)].forEach(reason=>{
 const li=document.createElement("li");
 li.textContent=reason;
@@ -542,15 +424,12 @@ advice.appendChild(document.createTextNode(recommendation));
 result.appendChild(advice);
 
 const note=document.createElement("small");
-note.textContent="Resultado orientativo. No es una verificación definitiva de seguridad. El análisis se realiza mediante reglas automáticas, sin consultar bases de datos externas.";
+note.textContent="Resultado orientativo. La comparación con PhishTank no es una verificación definitiva de seguridad. Una ausencia de coincidencias no garantiza que el enlace sea seguro.";
 result.appendChild(note);
-
 }
 
 // RESULTADO PARA CAMPOS VACÍOS
-
 function showEmpty(result,message){
-
 result.className="result medium";
 result.style.display="block";
 result.replaceChildren();
@@ -563,40 +442,31 @@ result.appendChild(title);
 const p=document.createElement("p");
 p.textContent=message;
 result.appendChild(p);
-
 }
 
 // BORRAR MENSAJE
-
 function clearMessage(){
-
 document.getElementById("message").value="";
 const result=document.getElementById("messageResult");
 result.style.display="none";
 result.replaceChildren();
-
 }
 
 // BORRAR ENLACE
-
 function clearLink(){
-
 document.getElementById("linkInput").value="";
 const result=document.getElementById("linkResult");
 result.style.display="none";
 result.replaceChildren();
-
 }
 
 // COMPARTIR
-
 async function sharePage(){
 
 const url="https://es-seguro.github.io/";
 const text="🛡️ ¿Es seguro? Comprobá mensajes y enlaces sospechosos antes de hacer clic.";
 
 try{
-
 if(navigator.share){
 await navigator.share({
 title:"¿Es seguro?",
@@ -609,15 +479,11 @@ alert("¡Enlace copiado! Ya podés compartirlo.");
 }else{
 alert("Copiá este enlace: "+url);
 }
-
 }catch(error){
-
 if(error.name!=="AbortError"){
 alert("No se pudo compartir. Podés copiar el enlace manualmente: "+url);
 }
-
 }
-
 }
 
 </script>
