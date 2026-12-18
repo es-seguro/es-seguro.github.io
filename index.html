@@ -288,7 +288,7 @@ const messageRules = [
     message:"Solicita verificar o actualizar información personal."
   },
   {
-    regex:/(?:ingresa|ingrese|entra|entre|accede|acceda|ingresa|ingresa|ingresá|accedé|hace clic|haz clic|pulsa|presiona).{0,45}(?:enlace|link|aqui|aca)/,
+    regex:/(?:ingresa|ingrese|entra|entre|accede|acceda|ingresá|accedé|hace clic|haz clic|pulsa|presiona).{0,45}(?:enlace|link|aqui|aca)/,
     points:10,
     message:"Invita a ingresar mediante un enlace."
   },
@@ -403,6 +403,22 @@ function analyzeMessage(){
   );
 }
 
+/* DOMINIOS OFICIALES DE REFERENCIA */
+const brandDomains = {
+  "paypal":["paypal.com"],
+  "netflix":["netflix.com"],
+  "amazon":["amazon.com"],
+  "mercado libre":["mercadolibre.com","mercadolibre.com.ar"],
+  "mercado pago":["mercadopago.com","mercadopago.com.ar"],
+  "visa":["visa.com"],
+  "mastercard":["mastercard.com"],
+  "google":["google.com"],
+  "facebook":["facebook.com"],
+  "instagram":["instagram.com"],
+  "whatsapp":["whatsapp.com"],
+  "bbva":["bbva.com","bbva.com.ar"]
+};
+
 /* ANALIZAR DIRECCIONES WEB */
 function inspectUrl(value){
   const signals = [];
@@ -461,32 +477,27 @@ function inspectUrl(value){
     signals.push("El dominio tiene una estructura inusualmente larga.");
   }
 
-  const brandDomains = {
-    "paypal":"paypal.com",
-    "netflix":"netflix.com",
-    "amazon":"amazon.com",
-    "mercado libre":"mercadolibre.com",
-    "mercado pago":"mercadopago.com",
-    "visa":"visa.com",
-    "mastercard":"mastercard.com",
-    "google":"google.com",
-    "facebook":"facebook.com",
-    "instagram":"instagram.com",
-    "whatsapp":"whatsapp.com",
-    "bbva":"bbva.com"
-  };
-
+  /* DETECCIÓN DE POSIBLE SUPLANTACIÓN DE MARCAS */
   for(const brand in brandDomains){
+
     const compactBrand = normalizeText(brand).replace(/\s/g,"");
     const compactHost = host.replace(/[^a-z0-9]/g,"");
 
     if(compactHost.includes(compactBrand)){
-      const expected = brandDomains[brand];
 
-      if(host !== expected && !host.endsWith("." + expected)){
+      const officialDomains = brandDomains[brand];
+
+      const isOfficial = officialDomains.some(domain =>
+        host === domain || host.endsWith("." + domain)
+      );
+
+      if(!isOfficial){
         score += 40;
-        signals.push("Podría estar intentando suplantar a una marca conocida: " + brand + ".");
+        signals.push(
+          "Podría estar intentando suplantar a una marca conocida: " + brand + "."
+        );
       }
+
       break;
     }
   }
