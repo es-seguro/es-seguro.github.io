@@ -151,7 +151,7 @@ displayAnalysis(result,score,reasons);
 function extractLinks(text){
 const regex=/(?:https?:\/\/|www\.)[^\s<>"']+|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi;
 const matches=text.match(regex)||[];
-return [...new Set(matches.map(link=>link.replace(/[.,!?;:)\]}]+$/g,""))];
+return [...new Set(matches.map(link=>link.replace(/[.,!?;:)\]}]+$/g,"")))];
 }
 
 // ANALIZAR ESTRUCTURA DE UN ENLACE
