@@ -181,7 +181,6 @@ a{
     <div id="messageResult" class="result"></div>
   </section>
 
-
   <section class="card">
     <h2>Analizar un enlace</h2>
 
@@ -206,7 +205,6 @@ a{
     <div id="linkResult" class="result"></div>
   </section>
 
-
   <section class="card">
     <h2>Tu privacidad</h2>
 
@@ -220,7 +218,6 @@ a{
       No ingreses contraseñas, códigos de acceso ni datos bancarios.
     </div>
   </section>
-
 
   <section class="card">
     <h2>Compartir</h2>
@@ -239,11 +236,9 @@ a{
   Ningún análisis garantiza que un mensaje o enlace sea seguro.
 </footer>
 
-
 <script>
 
 "use strict";
-
 
 /* PALABRAS Y SEÑALES SOSPECHOSAS */
 
@@ -278,6 +273,7 @@ const suspiciousPatterns = [
   }
 ];
 
+/* ACORTADORES DE ENLACES */
 
 const shortenedDomains = [
   "bit.ly",
@@ -292,43 +288,40 @@ const shortenedDomains = [
   "buff.ly"
 ];
 
+/* MARCAS Y SUS DOMINIOS CONOCIDOS */
 
-
-const knownBrands = [
-  "paypal",
-  "netflix",
-  "amazon",
-  "mercadolibre",
-  "mercadopago",
-  "banco nacion",
-  "banco nación",
-  "banco provincia",
-  "banco santander",
-  "bbva",
-  "galicia",
-  "brubank",
-  "uala",
-  "naranja x",
-  "personal pay",
-  "modo",
-  "banco macro",
-  "banco ciudad",
-  "banco patagonia",
-  "banco hipotecario",
-  "banco credicoop",
-  "visa",
-  "mastercard",
-  "google",
-  "facebook",
-  "instagram",
-  "whatsapp",
-  "apple",
-  "microsoft",
-  "correo argentino",
-  "andreani"
+const brandChecks = [
+  {names:["paypal"], domains:["paypal.com"]},
+  {names:["netflix"], domains:["netflix.com"]},
+  {names:["amazon"], domains:["amazon.com","amazon.com.ar"]},
+  {names:["mercadolibre"], domains:["mercadolibre.com","mercadolibre.com.ar"]},
+  {names:["mercadopago"], domains:["mercadopago.com","mercadopago.com.ar"]},
+  {names:["bna","banco-nacion","banconacion"], domains:["bna.com.ar"]},
+  {names:["banco-provincia","bancoprovincia"], domains:["bancoprovincia.com.ar"]},
+  {names:["santander"], domains:["santander.com.ar"]},
+  {names:["bbva"], domains:["bbva.com.ar","bbva.com"]},
+  {names:["galicia"], domains:["bancogalicia.com.ar"]},
+  {names:["brubank"], domains:["brubank.com"]},
+  {names:["uala"], domains:["uala.com.ar"]},
+  {names:["naranja-x","naranjax"], domains:["naranjax.com"]},
+  {names:["personal-pay","personalpay"], domains:["personalpay.com.ar"]},
+  {names:["modo"], domains:["modo.com.ar"]},
+  {names:["macro","banco-macro"], domains:["macro.com.ar"]},
+  {names:["banco-ciudad","bancociudad"], domains:["bancociudad.com.ar"]},
+  {names:["patagonia","banco-patagonia"], domains:["bancopatagonia.com.ar"]},
+  {names:["hipotecario"], domains:["hipotecario.com.ar"]},
+  {names:["credicoop"], domains:["bancocredicoop.coop"]},
+  {names:["visa"], domains:["visa.com"]},
+  {names:["mastercard"], domains:["mastercard.com"]},
+  {names:["google"], domains:["google.com"]},
+  {names:["facebook"], domains:["facebook.com"]},
+  {names:["instagram"], domains:["instagram.com"]},
+  {names:["whatsapp"], domains:["whatsapp.com"]},
+  {names:["apple"], domains:["apple.com"]},
+  {names:["microsoft"], domains:["microsoft.com"]},
+  {names:["correo-argentino"], domains:["correoargentino.com.ar"]},
+  {names:["andreani"], domains:["andreani.com"]}
 ];
-
-
 
 /* FUNCIONES GENERALES */
 
@@ -345,7 +338,6 @@ function extractLinks(text){
   )];
 
 }
-
 
 function normalizeUrl(value){
 
@@ -379,6 +371,7 @@ function normalizeUrl(value){
 
 }
 
+/* DETECCIÓN DE DOMINIOS Y MARCAS */
 
 function inspectUrl(value){
 
@@ -413,7 +406,9 @@ function inspectUrl(value){
     signals.push("El enlace no utiliza HTTPS.");
   }
 
-  if(shortenedDomains.includes(host)){
+  if(shortenedDomains.some(domain =>
+    host === domain || host.endsWith("." + domain)
+  )){
     score += 35;
     signals.push("Utiliza un acortador que oculta el destino final.");
   }
@@ -438,68 +433,42 @@ function inspectUrl(value){
     signals.push("El dominio tiene una estructura inusualmente larga.");
   }
 
-  const words = host
-    .replace(/[^a-z0-9.-]/g," ")
-    .split(/[.-]/)
-    .filter(Boolean);
+  /* COMPROBAR SI EL DOMINIO CONTIENE UNA MARCA */
 
-  
-const brandChecks = [
-  {names:["paypal"], domains:["paypal.com"]},
-  {names:["netflix"], domains:["netflix.com"]},
-  {names:["amazon"], domains:["amazon.com","amazon.com.ar"]},
-  {names:["mercadolibre","mercadolibre"], domains:["mercadolibre.com","mercadolibre.com.ar"]},
-  {names:["mercadopago"], domains:["mercadopago.com","mercadopago.com.ar"]},
-  {names:["bna","banco-nacion","banconacion"], domains:["bna.com.ar"]},
-  {names:["banco-provincia","bancoprovincia"], domains:["bancoprovincia.com.ar"]},
-  {names:["santander"], domains:["santander.com.ar"]},
-  {names:["bbva"], domains:["bbva.com.ar"]},
-  {names:["galicia"], domains:["bancogalicia.com.ar"]},
-  {names:["brubank"], domains:["brubank.com"]},
-  {names:["uala"], domains:["uala.com.ar"]},
-  {names:["naranja-x","naranjax"], domains:["naranjax.com"]},
-  {names:["personal-pay","personalpay"], domains:["personalpay.com.ar"]},
-  {names:["modo"], domains:["modo.com.ar"]},
-  {names:["macro","banco-macro"], domains:["macro.com.ar"]},
-  {names:["banco-ciudad","bancociudad"], domains:["bancociudad.com.ar"]},
-  {names:["patagonia","banco-patagonia"], domains:["bancopatagonia.com.ar"]},
-  {names:["hipotecario"], domains:["hipotecario.com.ar"]},
-  {names:["credicoop"], domains:["bancocredicoop.coop"]},
-  {names:["visa"], domains:["visa.com"]},
-  {names:["mastercard"], domains:["mastercard.com"]},
-  {names:["google"], domains:["google.com"]},
-  {names:["facebook"], domains:["facebook.com"]},
-  {names:["instagram"], domains:["instagram.com"]},
-  {names:["whatsapp"], domains:["whatsapp.com"]},
-  {names:["apple"], domains:["apple.com"]},
-  {names:["microsoft"], domains:["microsoft.com"]},
-  {names:["correo-argentino"], domains:["correoargentino.com.ar"]},
-  {names:["andreani"], domains:["andreani.com"]}
-];
+  for(const brand of brandChecks){
 
-for(const brand of brandChecks){
+    const foundName = brand.names.find(name => {
 
-  const found = brand.names.some(name =>
-    host.includes(name)
-  );
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 
-  if(found){
-
-    const legitimate = brand.domains.some(domain =>
-      host === domain || host.endsWith("." + domain)
-    );
-
-    if(!legitimate){
-      score += 40;
-      signals.push(
-        "El dominio podría estar suplantando una marca conocida."
+      const pattern = new RegExp(
+        "(^|[.-])" + escaped + "([.-]|$)"
       );
+
+      return pattern.test(host);
+
+    });
+
+    if(foundName){
+
+      const legitimate = brand.domains.some(domain =>
+        host === domain || host.endsWith("." + domain)
+      );
+
+      if(!legitimate){
+
+        score += 40;
+
+        signals.push(
+          "Podría estar intentando suplantar a una marca conocida: " +
+          foundName.toUpperCase() + "."
+        );
+
+      }
+
     }
 
-    break;
   }
-}
-
 
   if(
     /login|verify|verification|secure|account|update|password|premio|bono|regalo|banking/i.test(host)
@@ -521,6 +490,7 @@ for(const brand of brandChecks){
 
 }
 
+/* CLASIFICAR RIESGO */
 
 function getRisk(score){
 
@@ -545,6 +515,7 @@ function getRisk(score){
 
 }
 
+/* MOSTRAR RESULTADOS */
 
 function showResult(element, title, score, signals, extra){
 
@@ -591,7 +562,6 @@ function showResult(element, title, score, signals, extra){
 
 }
 
-
 function showEmpty(element, message){
 
   element.className = "result";
@@ -599,7 +569,6 @@ function showEmpty(element, message){
   element.style.display = "block";
 
 }
-
 
 /* ANALIZAR MENSAJE */
 
@@ -655,24 +624,51 @@ function analyzeMessage(){
 
 }
 
-
 /* CONSULTAR PHISHTANK */
+
+let phishTankDataPromise = null;
+
+async function loadPhishTankData(){
+
+  if(!phishTankDataPromise){
+
+    phishTankDataPromise = fetch("./data/phishtank.json",{
+      cache:"no-store"
+    })
+    .then(response => {
+
+      if(!response.ok){
+        throw new Error("No se pudo descargar la base de PhishTank.");
+      }
+
+      return response.json();
+
+    })
+    .then(records => {
+
+      if(!Array.isArray(records)){
+        throw new Error("La base de datos no tiene el formato esperado.");
+      }
+
+      return records;
+
+    })
+    .catch(error => {
+
+      phishTankDataPromise = null;
+      throw error;
+
+    });
+
+  }
+
+  return phishTankDataPromise;
+
+}
 
 async function checkPhishTank(value){
 
-  const response = await fetch("./data/phishtank.json",{
-    cache:"no-store"
-  });
-
-  if(!response.ok){
-    throw new Error("No se pudo descargar la base de PhishTank.");
-  }
-
-  const records = await response.json();
-
-  if(!Array.isArray(records)){
-    throw new Error("La base de datos no tiene el formato esperado.");
-  }
+  const records = await loadPhishTankData();
 
   const searchedUrl = normalizeUrl(value);
 
@@ -699,7 +695,6 @@ async function checkPhishTank(value){
   return null;
 
 }
-
 
 /* ANALIZAR ENLACE */
 
@@ -746,30 +741,42 @@ async function analyzeLink(){
 
       extra = "No ingreses datos personales ni contraseñas en este sitio.";
 
+      showResult(
+        result,
+        "Se encontró una coincidencia en la base de PhishTank.",
+        score,
+        signals,
+        extra
+      );
+
       if(match.detail){
 
-        const report = document.createElement("p");
-        const link = document.createElement("a");
+        try{
 
-        link.href = match.detail;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Ver reporte en PhishTank";
+          const detailUrl = new URL(match.detail);
 
-        report.appendChild(link);
+          if(detailUrl.protocol === "https:"){
 
-        showResult(
-          result,
-          "Se encontró una coincidencia en la base de PhishTank.",
-          score,
-          signals,
-          extra
-        );
+            const report = document.createElement("p");
+            const link = document.createElement("a");
 
-        result.appendChild(report);
+            link.href = detailUrl.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Ver reporte en PhishTank";
 
-        return;
+            report.appendChild(link);
+            result.appendChild(report);
+
+          }
+
+        }catch(error){
+          /* No mostrar enlaces de reporte inválidos. */
+        }
+
       }
+
+      return;
 
     }else{
 
@@ -793,7 +800,6 @@ async function analyzeLink(){
 
 }
 
-
 /* BORRAR CAMPOS */
 
 function clearMessage(){
@@ -807,7 +813,6 @@ function clearMessage(){
 
 }
 
-
 function clearLink(){
 
   document.getElementById("link").value = "";
@@ -818,7 +823,6 @@ function clearLink(){
   result.innerHTML = "";
 
 }
-
 
 /* COMPARTIR */
 
@@ -850,7 +854,6 @@ async function sharePage(){
   }
 
 }
-
 
 /* CONECTAR BOTONES */
 
