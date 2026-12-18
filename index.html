@@ -293,6 +293,7 @@ const shortenedDomains = [
 ];
 
 
+
 const knownBrands = [
   "paypal",
   "netflix",
@@ -301,13 +302,32 @@ const knownBrands = [
   "mercadopago",
   "banco nacion",
   "banco nación",
+  "banco provincia",
+  "banco santander",
+  "bbva",
+  "galicia",
+  "brubank",
+  "uala",
+  "naranja x",
+  "personal pay",
+  "modo",
+  "banco macro",
+  "banco ciudad",
+  "banco patagonia",
+  "banco hipotecario",
+  "banco credicoop",
   "visa",
   "mastercard",
   "google",
   "facebook",
   "instagram",
-  "whatsapp"
+  "whatsapp",
+  "apple",
+  "microsoft",
+  "correo argentino",
+  "andreani"
 ];
+
 
 
 /* FUNCIONES GENERALES */
@@ -423,49 +443,63 @@ function inspectUrl(value){
     .split(/[.-]/)
     .filter(Boolean);
 
-  for(const brand of knownBrands){
+  
+const brandChecks = [
+  {names:["paypal"], domains:["paypal.com"]},
+  {names:["netflix"], domains:["netflix.com"]},
+  {names:["amazon"], domains:["amazon.com","amazon.com.ar"]},
+  {names:["mercadolibre","mercadolibre"], domains:["mercadolibre.com","mercadolibre.com.ar"]},
+  {names:["mercadopago"], domains:["mercadopago.com","mercadopago.com.ar"]},
+  {names:["bna","banco-nacion","banconacion"], domains:["bna.com.ar"]},
+  {names:["banco-provincia","bancoprovincia"], domains:["bancoprovincia.com.ar"]},
+  {names:["santander"], domains:["santander.com.ar"]},
+  {names:["bbva"], domains:["bbva.com.ar"]},
+  {names:["galicia"], domains:["bancogalicia.com.ar"]},
+  {names:["brubank"], domains:["brubank.com"]},
+  {names:["uala"], domains:["uala.com.ar"]},
+  {names:["naranja-x","naranjax"], domains:["naranjax.com"]},
+  {names:["personal-pay","personalpay"], domains:["personalpay.com.ar"]},
+  {names:["modo"], domains:["modo.com.ar"]},
+  {names:["macro","banco-macro"], domains:["macro.com.ar"]},
+  {names:["banco-ciudad","bancociudad"], domains:["bancociudad.com.ar"]},
+  {names:["patagonia","banco-patagonia"], domains:["bancopatagonia.com.ar"]},
+  {names:["hipotecario"], domains:["hipotecario.com.ar"]},
+  {names:["credicoop"], domains:["bancocredicoop.coop"]},
+  {names:["visa"], domains:["visa.com"]},
+  {names:["mastercard"], domains:["mastercard.com"]},
+  {names:["google"], domains:["google.com"]},
+  {names:["facebook"], domains:["facebook.com"]},
+  {names:["instagram"], domains:["instagram.com"]},
+  {names:["whatsapp"], domains:["whatsapp.com"]},
+  {names:["apple"], domains:["apple.com"]},
+  {names:["microsoft"], domains:["microsoft.com"]},
+  {names:["correo-argentino"], domains:["correoargentino.com.ar"]},
+  {names:["andreani"], domains:["andreani.com"]}
+];
 
-    const brandWords = brand
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g,"")
-      .split(" ");
+for(const brand of brandChecks){
 
-    const normalizedWords = words.map(word =>
-      word.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  const found = brand.names.some(name =>
+    host.includes(name)
+  );
+
+  if(found){
+
+    const legitimate = brand.domains.some(domain =>
+      host === domain || host.endsWith("." + domain)
     );
 
-    const containsBrand = brandWords.some(word =>
-      normalizedWords.includes(word)
-    );
-
-    if(containsBrand){
-
-      const mainDomain = host.split(".").slice(-2).join(".");
-
-      const legitimateBrandDomains = {
-        "paypal":"paypal.com",
-        "netflix":"netflix.com",
-        "amazon":"amazon.com",
-        "mercadolibre":"mercadolibre.com",
-        "mercadopago":"mercadopago.com",
-        "visa":"visa.com",
-        "mastercard":"mastercard.com",
-        "google":"google.com",
-        "facebook":"facebook.com",
-        "instagram":"instagram.com",
-        "whatsapp":"whatsapp.com"
-      };
-
-      const expected = legitimateBrandDomains[brand];
-
-      if(expected && host !== expected && !host.endsWith("." + expected)){
-        score += 40;
-        signals.push("Podría estar intentando suplantar a una marca conocida: " + brand + ".");
-      }
-
-      break;
+    if(!legitimate){
+      score += 40;
+      signals.push(
+        "El dominio podría estar suplantando una marca conocida."
+      );
     }
+
+    break;
   }
+}
+
 
   if(
     /login|verify|verification|secure|account|update|password|premio|bono|regalo|banking/i.test(host)
