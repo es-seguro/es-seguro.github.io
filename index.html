@@ -159,6 +159,56 @@ button:active{opacity:.8}
   color:#d1e5f5;
 }
 
+.history-item{
+  background:#0a2038;
+  border:1px solid #28516f;
+  border-left:5px solid #4caf80;
+  padding:14px;
+  border-radius:10px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+
+.history-item.risk-high{border-left-color:#ef5350}
+.history-item.risk-medium{border-left-color:#ffb74d}
+.history-item.risk-low{border-left-color:#4caf80}
+
+.history-item h3{
+  margin:0 0 8px;
+  font-size:17px;
+}
+
+.history-item p{
+  margin:7px 0;
+  font-size:14px;
+}
+
+.history-date{
+  color:#8eb5d2;
+  font-size:12px;
+}
+
+.history-empty{
+  text-align:center;
+  color:#9bb8ce;
+  padding:15px 5px;
+}
+
+.history-preview{
+  color:#c6deef;
+  overflow-wrap:anywhere;
+}
+
+.history-signals{
+  padding-left:20px;
+  color:#d1e5f5;
+  font-size:14px;
+}
+
+.history-signals li{
+  margin:6px 0;
+}
+
 footer{
   text-align:center;
   padding:24px 15px;
@@ -211,12 +261,26 @@ a{color:#75d5ff;overflow-wrap:anywhere}
   </section>
 
   <section class="card">
+    <h2>📋 Historial de análisis</h2>
+    <p>Consultá tus últimos 10 análisis realizados desde este dispositivo.</p>
+
+    <div id="historyList">
+      <div class="history-empty">Todavía no hay análisis guardados.</div>
+    </div>
+
+    <button class="secondary" id="clearHistory">Borrar historial</button>
+  </section>
+
+  <section class="card">
     <h2>Tu privacidad</h2>
     <div class="notice">
       El análisis del mensaje se realiza en tu navegador. El texto que pegás no se envía a nuestros servidores.
 
       <br><br>
       Para comprobar un enlace, la página descarga una lista pública de direcciones de phishing y realiza la comparación en tu navegador.
+
+      <br><br>
+      El historial se guarda únicamente en el almacenamiento local de este dispositivo. Incluye el contenido analizado y los resultados. Si borrás los datos del navegador, también podrías perder el historial.
 
       <br><br>
       No ingreses contraseñas, códigos de acceso ni datos bancarios.
@@ -248,6 +312,122 @@ function normalizeText(value){
     .replace(/[\u0300-\u036f]/g,"")
     .replace(/\s+/g," ")
     .trim();
+}
+
+/* HISTORIAL LOCAL */
+const HISTORY_KEY = "esSeguroHistorial";
+const MAX_HISTORY = 10;
+
+function getHistory(){
+  try{
+    const saved = localStorage.getItem(HISTORY_KEY);
+    const history = saved ? JSON.parse(saved) : [];
+    return Array.isArray(history) ? history : [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveHistory(type,content,score,signals){
+  try{
+    const history = getHistory();
+
+    history.unshift({
+      id:Date.now() + Math.random(),
+      type:type,
+      content:String(content).slice(0,500),
+      score:score,
+      signals:Array.isArray(signals) ? signals : [],
+      date:new Date().toISOString()
+    });
+
+    localStorage.setItem(
+      HISTORY_KEY,
+      JSON.stringify(history.slice(0,MAX_HISTORY))
+    );
+
+    renderHistory();
+  }catch(error){
+    alert("No se pudo guardar el historial. Revisá el almacenamiento disponible en tu navegador.");
+  }
+}
+
+function renderHistory(){
+  const container = document.getElementById("historyList");
+  const history = getHistory();
+
+  container.innerHTML = "";
+
+  if(history.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "history-empty";
+    empty.textContent = "Todavía no hay análisis guardados.";
+    container.appendChild(empty);
+    return;
+  }
+
+  history.forEach(item => {
+    const risk = getRisk(item.score || 0);
+
+    const card = document.createElement("div");
+    card.className = "history-item " + risk.className;
+
+    const heading = document.createElement("h3");
+    heading.textContent = risk.title;
+
+    const type = document.createElement("p");
+    type.textContent = item.type === "mensaje"
+      ? "✉️ Análisis de mensaje"
+      : "🔗 Análisis de enlace";
+
+    const date = document.createElement("div");
+    date.className = "history-date";
+
+    const parsedDate = new Date(item.date);
+    date.textContent = isNaN(parsedDate.getTime())
+      ? "Fecha no disponible"
+      : parsedDate.toLocaleString("es-AR");
+
+    const preview = document.createElement("p");
+    preview.className = "history-preview";
+    preview.textContent = item.content || "";
+
+    const list = document.createElement("ul");
+    list.className = "history-signals";
+
+    if(Array.isArray(item.signals) && item.signals.length){
+      item.signals.forEach(signal => {
+        const li = document.createElement("li");
+        li.textContent = signal;
+        list.appendChild(li);
+      });
+    }else{
+      const li = document.createElement("li");
+      li.textContent = "No se detectaron señales sospechosas.";
+      list.appendChild(li);
+    }
+
+    card.appendChild(heading);
+    card.appendChild(type);
+    card.appendChild(date);
+    card.appendChild(preview);
+    card.appendChild(list);
+
+    container.appendChild(card);
+  });
+}
+
+function clearHistory(){
+  if(!confirm("¿Querés borrar todos los análisis guardados?")){
+    return;
+  }
+
+  try{
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  }catch(error){
+    alert("No se pudo borrar el historial.");
+  }
 }
 
 /* REGLAS DE DETECCIÓN DE MENSAJES */
@@ -401,6 +581,8 @@ function analyzeMessage(){
       ? "También podés copiar los enlaces y analizarlos en la sección de abajo."
       : "Este análisis utiliza señales orientativas y no garantiza que el mensaje sea legítimo."
   );
+
+  saveHistory("mensaje",message,score,signals);
 }
 
 /* DOMINIOS OFICIALES DE REFERENCIA */
@@ -477,14 +659,11 @@ function inspectUrl(value){
     signals.push("El dominio tiene una estructura inusualmente larga.");
   }
 
-  /* DETECCIÓN DE POSIBLE SUPLANTACIÓN DE MARCAS */
   for(const brand in brandDomains){
-
     const compactBrand = normalizeText(brand).replace(/\s/g,"");
     const compactHost = host.replace(/[^a-z0-9]/g,"");
 
     if(compactHost.includes(compactBrand)){
-
       const officialDomains = brandDomains[brand];
 
       const isOfficial = officialDomains.some(domain =>
@@ -631,6 +810,8 @@ async function analyzeLink(){
       analysis.signals,
       "Revisá que la dirección esté escrita correctamente."
     );
+
+    saveHistory("enlace",value,100,analysis.signals);
     return;
   }
 
@@ -671,6 +852,7 @@ async function analyzeLink(){
         result.appendChild(report);
       }
 
+      saveHistory("enlace",value,score,signals);
       return;
     }
 
@@ -687,6 +869,8 @@ async function analyzeLink(){
     signals,
     extra
   );
+
+  saveHistory("enlace",value,score,signals);
 }
 
 /* BORRAR CAMPOS */
@@ -743,8 +927,14 @@ document.getElementById("clearMessage")
 document.getElementById("clearLink")
   .addEventListener("click",clearLink);
 
+document.getElementById("clearHistory")
+  .addEventListener("click",clearHistory);
+
 document.getElementById("sharePage")
   .addEventListener("click",sharePage);
+
+/* CARGAR HISTORIAL AL ABRIR */
+renderHistory();
 
 </script>
 
