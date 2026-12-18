@@ -4,146 +4,325 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
+<meta name="theme-color" content="#071a2e">
 <meta name="description" content="Analizá mensajes y enlaces sospechosos antes de hacer clic.">
 <title>¿Es seguro?</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
+
+:root{
+  --background:#071a2e;
+  --background-light:#0b223b;
+  --card:#102c48;
+  --card-light:#163956;
+  --cyan:#38bdf8;
+  --cyan-light:#7dd3fc;
+  --text:#f1f8ff;
+  --muted:#b4c9dc;
+  --border:rgba(125,211,252,.18);
+}
 
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  color:#172033;
+  background:
+    radial-gradient(circle at top,#123b5c 0%,transparent 38%),
+    var(--background);
+  color:var(--text);
+  min-height:100vh;
 }
 
 header{
-  background:#102b46;
-  color:white;
   text-align:center;
-  padding:25px 15px;
+  padding:38px 18px 30px;
+  background:linear-gradient(135deg,#071a2e,#103c60);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.logo-icon{
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(56,189,248,.13);
+  border:1px solid rgba(125,211,252,.3);
+  color:var(--cyan-light);
+  font-size:29px;
 }
 
 header h1{
-  margin:0 0 8px;
-  font-size:30px;
+  margin:0;
+  font-size:32px;
+  letter-spacing:-.8px;
 }
 
 header p{
-  margin:0;
-  color:#dbeafe;
+  margin:10px auto 0;
+  max-width:480px;
+  color:#c4e7fb;
+  line-height:1.5;
+  font-size:15px;
+}
+
+.header-label{
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 13px;
+  border:1px solid rgba(125,211,252,.25);
+  background:rgba(56,189,248,.09);
+  color:var(--cyan-light);
+  border-radius:30px;
+  font-size:12px;
 }
 
 main{
   width:92%;
   max-width:720px;
-  margin:22px auto;
+  margin:26px auto;
 }
 
 .card{
-  background:white;
-  padding:20px;
-  margin-bottom:18px;
-  border-radius:14px;
-  box-shadow:0 3px 12px rgba(0,0,0,.07);
+  background:linear-gradient(145deg,#102c48,#0d2741);
+  border:1px solid var(--border);
+  padding:22px;
+  margin-bottom:19px;
+  border-radius:17px;
+  box-shadow:0 8px 25px rgba(0,0,0,.17);
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.section-icon{
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:13px;
+  background:rgba(56,189,248,.13);
+  color:var(--cyan-light);
+  font-size:22px;
 }
 
 h2{
-  color:#102b46;
-  margin-top:0;
+  color:#e7f6ff;
+  font-size:20px;
+  margin:0;
 }
 
-textarea,input{
+.card p{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:14px;
+}
+
+textarea,
+input{
   width:100%;
-  padding:13px;
-  border:1px solid #cbd5e1;
-  border-radius:9px;
+  padding:15px;
+  border:1px solid #315574;
+  border-radius:11px;
   font-size:16px;
-  margin:8px 0 12px;
+  margin:9px 0 13px;
+  background:#081e34;
+  color:white;
+  font-family:Arial,sans-serif;
+  outline:none;
 }
 
 textarea{
-  min-height:130px;
+  min-height:135px;
   resize:vertical;
+}
+
+textarea::placeholder,
+input::placeholder{
+  color:#829bb1;
+}
+
+textarea:focus,
+input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(56,189,248,.12);
 }
 
 button{
   border:0;
-  border-radius:9px;
+  border-radius:10px;
   padding:13px 17px;
-  font-size:15px;
+  font-size:14px;
   font-weight:bold;
   cursor:pointer;
-  margin:4px 3px 4px 0;
-}
-
-.primary{
-  background:#0d6efd;
-  color:white;
-}
-
-.secondary{
-  background:#e2e8f0;
-  color:#172033;
+  margin:4px 5px 4px 0;
+  transition:transform .15s,opacity .15s;
 }
 
 button:active{
-  opacity:.8;
+  transform:scale(.97);
+  opacity:.85;
+}
+
+.primary{
+  background:linear-gradient(135deg,#38bdf8,#0284c7);
+  color:#06213a;
+}
+
+.secondary{
+  background:#1c3b57;
+  border:1px solid #345875;
+  color:#d8efff;
 }
 
 .result{
   display:none;
-  margin-top:16px;
-  padding:15px;
-  border-radius:10px;
-  background:#f8fafc;
-  border:1px solid #cbd5e1;
+  margin-top:17px;
+  padding:17px;
+  border-radius:13px;
+  background:#0a2138;
+  border:1px solid #315574;
   overflow-wrap:anywhere;
+  line-height:1.55;
 }
 
 .result h3{
-  margin-top:0;
+  margin:0 0 10px;
+  font-size:20px;
 }
 
-.risk-high{
-  border-left:6px solid #dc2626;
-}
-
-.risk-medium{
-  border-left:6px solid #f59e0b;
-}
-
-.risk-low{
-  border-left:6px solid #16a34a;
+.result p{
+  margin:8px 0;
+  color:#d2e6f5;
 }
 
 .result ul{
   padding-left:22px;
+  margin:12px 0;
 }
 
 .result li{
-  margin:8px 0;
+  margin:9px 0;
+  color:#e0edf7;
+  line-height:1.5;
+}
+
+.result a{
+  color:var(--cyan-light);
+}
+
+.risk-high{
+  border-left:6px solid #ef4444;
+  background:linear-gradient(120deg,#351b2a,#0a2138);
+}
+
+.risk-high h3{
+  color:#fca5a5;
+}
+
+.risk-medium{
+  border-left:6px solid #f59e0b;
+  background:linear-gradient(120deg,#382c1b,#0a2138);
+}
+
+.risk-medium h3{
+  color:#fcd34d;
+}
+
+.risk-low{
+  border-left:6px solid #22c55e;
+  background:linear-gradient(120deg,#15382f,#0a2138);
+}
+
+.risk-low h3{
+  color:#86efac;
 }
 
 .notice{
-  background:#eff6ff;
-  border-left:4px solid #2563eb;
-  padding:12px;
-  border-radius:7px;
+  background:rgba(56,189,248,.08);
+  border:1px solid rgba(125,211,252,.2);
+  border-left:4px solid var(--cyan);
+  padding:15px;
+  border-radius:10px;
   font-size:14px;
-  line-height:1.5;
+  line-height:1.7;
+  color:#d3eafa;
+}
+
+.notice strong{
+  color:#7dd3fc;
+}
+
+.privacy-heading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.privacy-heading span{
+  font-size:23px;
+  color:var(--cyan-light);
 }
 
 footer{
   text-align:center;
-  padding:20px;
-  color:#64748b;
+  padding:25px 18px;
+  color:#91abc1;
   font-size:13px;
+  line-height:1.7;
+  border-top:1px solid var(--border);
+  background:#061629;
 }
 
-a{
-  overflow-wrap:anywhere;
+footer strong{
+  color:#bceaff;
+}
+
+@media(max-width:480px){
+
+  header{
+    padding:30px 15px 25px;
+  }
+
+  header h1{
+    font-size:28px;
+  }
+
+  main{
+    width:94%;
+    margin:19px auto;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  button{
+    padding:13px 14px;
+  }
+
 }
 
 </style>
@@ -152,14 +331,28 @@ a{
 <body>
 
 <header>
-  <h1>¿Es seguro?</h1>
+
+  <div class="logo">
+    <div class="logo-icon">🛡️</div>
+    <h1>¿Es seguro?</h1>
+  </div>
+
   <p>Detectá posibles engaños antes de hacer clic.</p>
+
+  <div class="header-label">
+    PROTECCIÓN Y PREVENCIÓN DIGITAL
+  </div>
+
 </header>
 
 <main>
 
   <section class="card">
-    <h2>Analizar un mensaje</h2>
+
+    <div class="section-heading">
+      <div class="section-icon">✉️</div>
+      <h2>Analizar un mensaje</h2>
+    </div>
 
     <p>
       Pegá el mensaje que recibiste para detectar posibles señales de estafa.
@@ -168,6 +361,7 @@ a{
     <textarea
       id="message"
       placeholder="Pegá aquí el mensaje sospechoso..."
+      aria-label="Mensaje para analizar"
     ></textarea>
 
     <button class="primary" id="analyzeMessage">
@@ -178,11 +372,20 @@ a{
       Borrar
     </button>
 
-    <div id="messageResult" class="result"></div>
+    <div
+      id="messageResult"
+      class="result"
+      aria-live="polite"
+    ></div>
+
   </section>
 
   <section class="card">
-    <h2>Analizar un enlace</h2>
+
+    <div class="section-heading">
+      <div class="section-icon">🔗</div>
+      <h2>Analizar un enlace</h2>
+    </div>
 
     <p>
       Pegá una dirección web para comprobar si aparece en nuestra base de phishing y revisar señales sospechosas.
@@ -192,6 +395,7 @@ a{
       id="link"
       type="text"
       placeholder="https://ejemplo.com"
+      aria-label="Enlace para analizar"
     >
 
     <button class="primary" id="analyzeLink">
@@ -202,38 +406,69 @@ a{
       Borrar
     </button>
 
-    <div id="linkResult" class="result"></div>
+    <div
+      id="linkResult"
+      class="result"
+      aria-live="polite"
+    ></div>
+
   </section>
 
   <section class="card">
-    <h2>Tu privacidad</h2>
+
+    <div class="privacy-heading">
+      <span>🔒</span>
+      <h2>Tu privacidad</h2>
+    </div>
 
     <div class="notice">
+      <strong>Tu información importa.</strong>
+
+      <br>
+
       El análisis del mensaje se realiza en tu navegador.
       El texto que pegás no se envía a nuestros servidores.
+
+      <br><br>
 
       Para comprobar un enlace, la página descarga una lista pública
       de direcciones de phishing y realiza la comparación en tu navegador.
 
+      <br><br>
+
       No ingreses contraseñas, códigos de acceso ni datos bancarios.
     </div>
+
   </section>
 
   <section class="card">
-    <h2>Compartir</h2>
-    <p>Ayudá a otras personas a protegerse de posibles estafas.</p>
+
+    <div class="section-heading">
+      <div class="section-icon">📢</div>
+      <h2>Compartir</h2>
+    </div>
+
+    <p>
+      Ayudá a otras personas a protegerse de posibles estafas.
+    </p>
 
     <button class="primary" id="sharePage">
       Compartir página
     </button>
+
   </section>
 
 </main>
 
 <footer>
-  ¿Es seguro? · Herramienta gratuita de prevención.
+  <strong>¿Es seguro?</strong>
   <br>
+  Herramienta gratuita de prevención digital.
+
+  <br><br>
+
   Ningún análisis garantiza que un mensaje o enlace sea seguro.
+  Ante la duda, verificá siempre desde el sitio oficial.
 </footer>
 
 <script>
@@ -288,7 +523,7 @@ const shortenedDomains = [
   "buff.ly"
 ];
 
-/* MARCAS Y SUS DOMINIOS CONOCIDOS */
+/* MARCAS Y DOMINIOS CONOCIDOS */
 
 const brandChecks = [
   {names:["paypal"], domains:["paypal.com"]},
@@ -371,7 +606,7 @@ function normalizeUrl(value){
 
 }
 
-/* DETECCIÓN DE DOMINIOS Y MARCAS */
+/* ANALIZAR DOMINIOS */
 
 function inspectUrl(value){
 
@@ -390,13 +625,17 @@ function inspectUrl(value){
   }
 
   try{
+
     parsed = new URL(url);
+
   }catch(error){
+
     return {
       valid:false,
       score:100,
       signals:["La dirección ingresada no es válida."]
     };
+
   }
 
   const host = parsed.hostname.toLowerCase();
@@ -433,7 +672,7 @@ function inspectUrl(value){
     signals.push("El dominio tiene una estructura inusualmente larga.");
   }
 
-  /* COMPROBAR SI EL DOMINIO CONTIENE UNA MARCA */
+  /* DETECCIÓN DE MARCAS */
 
   for(const brand of brandChecks){
 
@@ -496,20 +735,20 @@ function getRisk(score){
 
   if(score >= 50){
     return {
-      title:"Riesgo alto",
+      title:"🔴 Riesgo alto",
       className:"risk-high"
     };
   }
 
   if(score >= 25){
     return {
-      title:"Riesgo medio",
+      title:"🟠 Riesgo medio",
       className:"risk-medium"
     };
   }
 
   return {
-    title:"Riesgo bajo",
+    title:"🟢 Riesgo bajo",
     className:"risk-low"
   };
 
@@ -517,7 +756,7 @@ function getRisk(score){
 
 /* MOSTRAR RESULTADOS */
 
-function showResult(element, title, score, signals, extra){
+function showResult(element,title,score,signals,extra){
 
   const risk = getRisk(score);
 
@@ -534,35 +773,43 @@ function showResult(element, title, score, signals, extra){
   if(signals.length === 0){
 
     const item = document.createElement("li");
-    item.textContent = "No se detectaron señales sospechosas con las reglas actuales.";
+
+    item.textContent =
+      "No se detectaron señales sospechosas con las reglas actuales.";
+
     list.appendChild(item);
 
   }else{
 
     signals.forEach(signal => {
+
       const item = document.createElement("li");
       item.textContent = signal;
       list.appendChild(item);
+
     });
 
   }
 
   element.className = "result " + risk.className;
+
   element.appendChild(heading);
   element.appendChild(description);
   element.appendChild(list);
 
   if(extra){
+
     const note = document.createElement("p");
     note.textContent = extra;
     element.appendChild(note);
+
   }
 
   element.style.display = "block";
 
 }
 
-function showEmpty(element, message){
+function showEmpty(element,message){
 
   element.className = "result";
   element.textContent = message;
@@ -574,12 +821,21 @@ function showEmpty(element, message){
 
 function analyzeMessage(){
 
-  const message = document.getElementById("message").value.trim();
-  const result = document.getElementById("messageResult");
+  const message =
+    document.getElementById("message").value.trim();
+
+  const result =
+    document.getElementById("messageResult");
 
   if(!message){
-    showEmpty(result,"Falta información. Pegá un mensaje para analizar.");
+
+    showEmpty(
+      result,
+      "Falta información. Pegá un mensaje para analizar."
+    );
+
     return;
+
   }
 
   const lower = message.toLowerCase();
@@ -593,8 +849,10 @@ function analyzeMessage(){
     );
 
     if(found){
+
       signals.push(pattern.message);
       score += 15;
+
     }
 
   });
@@ -602,8 +860,13 @@ function analyzeMessage(){
   const links = extractLinks(message);
 
   if(links.length > 0){
-    signals.push("El mensaje contiene enlaces. Verificá el dominio antes de ingresar.");
+
+    signals.push(
+      "El mensaje contiene enlaces. Verificá el dominio antes de ingresar."
+    );
+
     score += 15;
+
   }
 
   if(/https?:\/\/|www\./i.test(message)){
@@ -635,24 +898,35 @@ async function loadPhishTankData(){
     phishTankDataPromise = fetch("./data/phishtank.json",{
       cache:"no-store"
     })
+
     .then(response => {
 
       if(!response.ok){
-        throw new Error("No se pudo descargar la base de PhishTank.");
+
+        throw new Error(
+          "No se pudo descargar la base de PhishTank."
+        );
+
       }
 
       return response.json();
 
     })
+
     .then(records => {
 
       if(!Array.isArray(records)){
-        throw new Error("La base de datos no tiene el formato esperado.");
+
+        throw new Error(
+          "La base de datos no tiene el formato esperado."
+        );
+
       }
 
       return records;
 
     })
+
     .catch(error => {
 
       phishTankDataPromise = null;
@@ -687,7 +961,9 @@ async function checkPhishTank(value){
       }
 
     }catch(error){
+
       continue;
+
     }
 
   }
@@ -700,17 +976,27 @@ async function checkPhishTank(value){
 
 async function analyzeLink(){
 
-  const value = document.getElementById("link").value.trim();
-  const result = document.getElementById("linkResult");
+  const value =
+    document.getElementById("link").value.trim();
+
+  const result =
+    document.getElementById("linkResult");
 
   if(!value){
-    showEmpty(result,"Falta información. Pegá un enlace para analizar.");
+
+    showEmpty(
+      result,
+      "Falta información. Pegá un enlace para analizar."
+    );
+
     return;
+
   }
 
   const analysis = inspectUrl(value);
 
   if(!analysis.valid){
+
     showResult(
       result,
       "No se pudo analizar el enlace.",
@@ -718,14 +1004,19 @@ async function analyzeLink(){
       analysis.signals,
       "Revisá que la dirección esté escrita correctamente."
     );
+
     return;
+
   }
 
   result.className = "result";
   result.style.display = "block";
-  result.textContent = "Analizando el enlace y consultando la base de phishing...";
+
+  result.textContent =
+    "Analizando el enlace y consultando la base de phishing...";
 
   const signals = [...analysis.signals];
+
   let score = analysis.score;
   let extra = "";
 
@@ -737,9 +1028,12 @@ async function analyzeLink(){
 
       score = 100;
 
-      signals.push("¡ATENCIÓN! Este enlace figura en la base de PhishTank como phishing verificado y activo.");
+      signals.push(
+        "¡ATENCIÓN! Este enlace figura en la base de PhishTank como phishing verificado y activo."
+      );
 
-      extra = "No ingreses datos personales ni contraseñas en este sitio.";
+      extra =
+        "No ingreses datos personales ni contraseñas en este sitio.";
 
       showResult(
         result,
@@ -763,6 +1057,7 @@ async function analyzeLink(){
             link.href = detailUrl.href;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
+
             link.textContent = "Ver reporte en PhishTank";
 
             report.appendChild(link);
@@ -771,7 +1066,9 @@ async function analyzeLink(){
           }
 
         }catch(error){
+
           /* No mostrar enlaces de reporte inválidos. */
+
         }
 
       }
@@ -780,13 +1077,15 @@ async function analyzeLink(){
 
     }else{
 
-      extra = "Sin coincidencias en la base de PhishTank. Esto NO significa que el sitio sea seguro. La base contiene reportes de phishing verificados y activos.";
+      extra =
+        "Sin coincidencias en la base de PhishTank. Esto NO significa que el sitio sea seguro. La base contiene reportes de phishing verificados y activos.";
 
     }
 
   }catch(error){
 
-    extra = "No se pudo consultar PhishTank en este momento. Se muestra solamente el análisis de señales del enlace.";
+    extra =
+      "No se pudo consultar PhishTank en este momento. Se muestra solamente el análisis de señales del enlace.";
 
   }
 
@@ -806,7 +1105,8 @@ function clearMessage(){
 
   document.getElementById("message").value = "";
 
-  const result = document.getElementById("messageResult");
+  const result =
+    document.getElementById("messageResult");
 
   result.style.display = "none";
   result.innerHTML = "";
@@ -817,7 +1117,8 @@ function clearLink(){
 
   document.getElementById("link").value = "";
 
-  const result = document.getElementById("linkResult");
+  const result =
+    document.getElementById("linkResult");
 
   result.style.display = "none";
   result.innerHTML = "";
@@ -837,18 +1138,30 @@ async function sharePage(){
   try{
 
     if(navigator.share){
+
       await navigator.share(shareData);
+
     }else if(navigator.clipboard){
+
       await navigator.clipboard.writeText(shareData.url);
+
       alert("¡Enlace copiado! Ya podés compartirlo.");
+
     }else{
-      prompt("Copiá este enlace para compartir:",shareData.url);
+
+      prompt(
+        "Copiá este enlace para compartir:",
+        shareData.url
+      );
+
     }
 
   }catch(error){
 
     if(error.name !== "AbortError"){
+
       alert("No se pudo compartir el enlace.");
+
     }
 
   }
