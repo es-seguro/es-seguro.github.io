@@ -10,728 +10,898 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:linear-gradient(180deg,#061629,#0b2542);
-  color:#e8f4ff;
-  min-height:100vh;
-}
-header{
   background:#071b33;
-  border-bottom:1px solid #17466b;
+  color:#eaf6ff;
+  line-height:1.5;
+}
+
+header{
   text-align:center;
-  padding:30px 15px;
+  padding:28px 16px 22px;
+  background:linear-gradient(135deg,#0b2948,#103e65);
+  border-bottom:1px solid #245b80;
 }
-header h1{margin:0 0 9px;font-size:32px;color:#fff}
-header p{margin:0;color:#9edfff}
-.tag{
-  display:inline-block;margin-top:13px;padding:6px 12px;
-  border:1px solid #2476a8;border-radius:20px;color:#9edfff;
-  font-size:11px;letter-spacing:1px;
+
+.logo{
+  font-size:34px;
+  margin-bottom:8px;
 }
-main{width:92%;max-width:760px;margin:25px auto}
+
+header h1{
+  margin:0;
+  font-size:30px;
+  color:#fff;
+}
+
+header p{
+  margin:8px auto 0;
+  max-width:520px;
+  color:#b9d9ef;
+}
+
+main{
+  width:100%;
+  max-width:760px;
+  margin:24px auto;
+  padding:0 14px;
+}
+
 .card{
-  background:#102b49;border:1px solid #1c496c;padding:22px;
-  margin-bottom:20px;border-radius:16px;
-  box-shadow:0 8px 25px rgba(0,0,0,.2);
+  background:#0d2743;
+  border:1px solid #204b6d;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 8px 24px #0002;
 }
-h2{color:#9edfff;margin-top:0;font-size:21px}
-p{line-height:1.55;color:#d1e5f5}
+
+h2{
+  color:#8bd7ff;
+  font-size:21px;
+  margin:0 0 8px;
+}
+
+.description{
+  color:#bfd6e8;
+  font-size:14px;
+  margin:0 0 14px;
+}
+
 textarea,input{
-  width:100%;padding:14px;border:1px solid #326080;
-  border-radius:10px;font-size:16px;margin:9px 0 13px;
-  background:#071d34;color:#fff;outline:none;
+  width:100%;
+  border:1px solid #39749a;
+  background:#071b33;
+  color:#fff;
+  border-radius:10px;
+  padding:14px;
+  font-size:15px;
+  outline:none;
 }
-textarea{min-height:145px;resize:vertical}
-textarea:focus,input:focus{
-  border-color:#55c9ff;box-shadow:0 0 0 2px rgba(85,201,255,.15);
+
+textarea{
+  min-height:125px;
+  resize:vertical;
 }
-textarea::placeholder,input::placeholder{color:#7899b4}
+
+input:focus,textarea:focus{
+  border-color:#65caff;
+  box-shadow:0 0 0 2px #65caff22;
+}
+
 button{
-  border:0;border-radius:9px;padding:13px 18px;
-  font-size:15px;font-weight:bold;cursor:pointer;
-  margin:4px 5px 4px 0;
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px 5px 0 0;
+  background:#38bdf8;
+  color:#062039;
 }
-.primary{background:#35b9f2;color:#06213a}
-.primary:hover{background:#75d5ff}
-.secondary{
-  background:#1c4567;color:#dff4ff;
+
+button:hover{
+  filter:brightness(1.08);
+}
+
+button.secondary{
+  background:#19486b;
+  color:#dff4ff;
   border:1px solid #39749a;
 }
-.danger{
-  background:#71313a;color:#fff;
-  border:1px solid #a84c59;
+
+button.danger{
+  background:#632b38;
+  color:#ffe2e7;
+  border:1px solid #a34a5d;
 }
-button:active{opacity:.8}
+
 .result{
-  display:none;margin-top:17px;padding:16px;border-radius:10px;
-  background:#0a2038;border:1px solid #28516f;overflow-wrap:anywhere;
+  display:none;
+  margin-top:18px;
+  padding:16px;
+  border-radius:12px;
+  background:#071b33;
+  border:1px solid #315875;
 }
-.result h3{margin-top:0;font-size:20px}
-.result ul{padding-left:22px}
-.result li{margin:9px 0;line-height:1.45}
-.risk-high{border-left:6px solid #ef5350}
-.risk-medium{border-left:6px solid #ffb74d}
-.risk-low{border-left:6px solid #4caf80}
-.notice{
-  background:#0a2038;border-left:4px solid #35b9f2;
-  padding:14px;border-radius:8px;font-size:14px;
-  line-height:1.6;color:#d1e5f5;
+
+.result h3{
+  margin:0 0 10px;
 }
+
+.risk{
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.low{color:#63dfa0}
+.medium{color:#ffc65c}
+.high{color:#ff7777}
+
+.result ul{
+  padding-left:22px;
+  margin:8px 0;
+}
+
+.result li{
+  margin:5px 0;
+}
+
+.note{
+  color:#a9c5d9;
+  font-size:12px;
+  margin-top:14px;
+}
+
+.status{
+  color:#9ddcff;
+  font-size:13px;
+  margin-top:10px;
+}
+
 .history-item{
-  background:#0a2038;border:1px solid #28516f;
-  border-left:5px solid #4caf80;padding:14px;
-  border-radius:10px;margin:12px 0;overflow-wrap:anywhere;
+  background:#071b33;
+  border:1px solid #28516f;
+  border-radius:12px;
+  padding:14px;
+  margin-top:12px;
 }
-.history-item.risk-high{border-left-color:#ef5350}
-.history-item.risk-medium{border-left-color:#ffb74d}
-.history-item.risk-low{border-left-color:#4caf80}
-.history-item h3{margin:0 0 8px;font-size:17px}
-.history-item p{margin:7px 0;font-size:14px}
-.history-date{color:#8eb5d2;font-size:12px}
-.history-empty{text-align:center;color:#9bb8ce;padding:15px 5px}
-.history-preview{color:#c6deef;overflow-wrap:anywhere}
-.history-signals{padding-left:20px;color:#d1e5f5;font-size:14px}
-.history-signals li{margin:6px 0}
-.history-detail{
-  display:none;background:#071b33;border:1px solid #28516f;
-  border-radius:9px;padding:12px;margin-top:12px;
+
+.history-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
 }
-.history-detail p{white-space:pre-wrap;overflow-wrap:anywhere}
-.history-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.history-actions button{margin:0}
-footer{text-align:center;padding:24px 15px;color:#91abc1;font-size:13px}
-a{color:#75d5ff;overflow-wrap:anywhere}
+
+.history-date{
+  color:#91b5ce;
+  font-size:12px;
+}
+
+.history-content{
+  color:#d8eaf6;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  margin-top:9px;
+}
+
+.history-details{
+  display:none;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid #28516f;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.history-details ul{
+  padding-left:20px;
+}
+
+.history-item button{
+  font-size:13px;
+  padding:8px 11px;
+  margin-top:10px;
+}
+
+.history-actions{
+  margin-top:8px;
+}
+
+.empty{
+  color:#9dbbd0;
+  text-align:center;
+  padding:18px 0;
+}
+
+footer{
+  text-align:center;
+  color:#91aec3;
+  font-size:12px;
+  padding:20px 15px 30px;
+}
+
+footer a{
+  color:#70cfff;
+}
+
 @media(max-width:480px){
-  header h1{font-size:28px}
-  .card{padding:17px}
-  button{width:100%;margin:5px 0}
-  .history-actions{display:block}
-  .history-actions button{width:100%;margin:5px 0}
+  header h1{font-size:26px}
+  .card{padding:16px}
+  button{font-size:14px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <h1>🛡️ ¿Es seguro?</h1>
-  <p>Detectá posibles engaños antes de hacer clic.</p>
-  <div class="tag">PROTECCIÓN Y PREVENCIÓN DIGITAL</div>
+  <div class="logo">🛡️</div>
+  <h1>¿Es seguro?</h1>
+  <p>Analizá mensajes y enlaces sospechosos antes de hacer clic.</p>
 </header>
 
 <main>
+
 <section class="card">
-  <h2>Analizar un mensaje</h2>
-  <p>Pegá el mensaje que recibiste para detectar posibles señales de estafa.</p>
-  <textarea id="message" placeholder="Pegá aquí el mensaje sospechoso..."></textarea>
-  <button class="primary" id="analyzeMessage">Analizar mensaje</button>
+  <h2>🔎 Analizar un mensaje</h2>
+  <p class="description">
+    Pegá el mensaje que recibiste para detectar posibles señales de estafa.
+  </p>
+
+  <textarea id="messageInput" placeholder="Pegá acá el mensaje que querés analizar..."></textarea>
+
+  <button id="analyzeMessage">Analizar mensaje</button>
   <button class="secondary" id="clearMessage">Borrar</button>
-  <div id="messageResult" class="result"></div>
+
+  <div class="result" id="messageResult" aria-live="polite"></div>
 </section>
 
 <section class="card">
-  <h2>Analizar un enlace</h2>
-  <p>Pegá una dirección web para comprobar si aparece en nuestra base de phishing y revisar señales sospechosas.</p>
-  <input id="link" type="text" placeholder="https://ejemplo.com">
-  <button class="primary" id="analyzeLink">Analizar enlace</button>
-  <button class="secondary" id="clearLink">Borrar</button>
-  <div id="linkResult" class="result"></div>
+  <h2>🔗 Analizar un enlace</h2>
+  <p class="description">
+    Pegá una dirección web para comprobar si aparece en nuestra base de phishing y revisar señales sospechosas.
+  </p>
+
+  <input id="urlInput" type="text" placeholder="https://ejemplo.com">
+
+  <button id="analyzeUrl">Analizar enlace</button>
+  <button class="secondary" id="clearUrl">Borrar</button>
+
+  <div class="result" id="urlResult" aria-live="polite"></div>
+  <div class="status" id="phishStatus"></div>
 </section>
 
 <section class="card">
-  <h2>📋 Historial de análisis</h2>
-  <p>Consultá tus últimos 10 análisis realizados desde este dispositivo.</p>
-  <div id="historyList">
-    <div class="history-empty">Todavía no hay análisis guardados.</div>
-  </div>
-  <button class="secondary" id="clearHistory">Borrar historial</button>
+  <h2>🕘 Historial de análisis</h2>
+  <p class="description">
+    Consultá tus últimos 10 análisis. El historial queda guardado en este dispositivo.
+  </p>
+
+  <div id="historyList"></div>
+
+  <button class="danger" id="clearHistory">Borrar historial</button>
 </section>
 
 <section class="card">
-  <h2>Tu privacidad</h2>
-  <div class="notice">
-    El análisis del mensaje se realiza en tu navegador. El texto que pegás no se envía a nuestros servidores.
-    <br><br>
-    Para comprobar un enlace, la página descarga una lista pública de direcciones de phishing y realiza la comparación en tu navegador.
-    <br><br>
-    El historial se guarda únicamente en el almacenamiento local de este dispositivo. Incluye el contenido analizado y los resultados. Si borrás los datos del navegador, también podrías perder el historial.
-    <br><br>
-    No ingreses contraseñas, códigos de acceso ni datos bancarios.
-  </div>
+  <h2>🔐 Tu seguridad es importante</h2>
+  <p class="description">
+    Los análisis se realizan con señales orientativas y una base de datos pública de phishing. No ingreses contraseñas, códigos de seguridad ni datos bancarios en páginas sospechosas.
+  </p>
+  <p class="note">
+    Un resultado de riesgo bajo no garantiza que un mensaje o enlace sea legítimo. Verificá siempre el sitio por canales oficiales.
+  </p>
 </section>
 
-<section class="card">
-  <h2>Compartir</h2>
-  <p>Ayudá a otras personas a protegerse de posibles estafas.</p>
-  <button class="primary" id="sharePage">Compartir página</button>
-</section>
 </main>
 
 <footer>
-  ¿Es seguro? · Herramienta gratuita de prevención.
-  <br><br>
-  Ningún análisis garantiza que un mensaje o enlace sea seguro.
+  <p>¿Es seguro? · Herramienta orientativa de prevención contra estafas digitales.</p>
+  <p>Protegé tus datos. Pensá antes de hacer clic.</p>
 </footer>
 
 <script>
 "use strict";
 
-/* NORMALIZAR TEXTO */
-function normalizeText(value){
-  return value.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
-    .replace(/\s+/g," ").trim();
-}
-
-/* HISTORIAL LOCAL */
+/* CONFIGURACIÓN */
 const HISTORY_KEY = "esSeguroHistorial";
 const MAX_HISTORY = 10;
 const MAX_CONTENT = 3000;
 
+let phishingDatabase = [];
+let phishingLoaded = false;
+let phishingLoadFailed = false;
+
+/* ELEMENTOS */
+const messageInput = document.getElementById("messageInput");
+const urlInput = document.getElementById("urlInput");
+const messageResult = document.getElementById("messageResult");
+const urlResult = document.getElementById("urlResult");
+const historyList = document.getElementById("historyList");
+const phishStatus = document.getElementById("phishStatus");
+
+/* UTILIDADES */
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function normalizeText(value){
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"");
+}
+
+function extractLinks(text){
+  const matches = String(text || "").match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi) || [];
+  return [...new Set(matches.map(link => link.replace(/[.,!?;:)\]}]+$/g,""))];
+}
+
+function getRisk(score){
+  if(score >= 4) return "alto";
+  if(score >= 2) return "medio";
+  return "bajo";
+}
+
+function riskClass(risk){
+  return risk === "alto" ? "high" : risk === "medio" ? "medium" : "low";
+}
+
+function riskLabel(risk){
+  return risk === "alto" ? "🔴 Riesgo alto" :
+         risk === "medio" ? "🟠 Riesgo medio" :
+         "🟢 Riesgo bajo";
+}
+
+function formatDate(date){
+  return new Date(date).toLocaleString("es-AR");
+}
+
+/* HISTORIAL */
 function getHistory(){
   try{
-    const saved = localStorage.getItem(HISTORY_KEY);
-    const history = saved ? JSON.parse(saved) : [];
-    return Array.isArray(history) ? history : [];
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
   }catch(error){
     return [];
   }
 }
 
-function saveHistory(type,content,score,signals){
-  try{
-    const history = getHistory();
-    history.unshift({
-      id:Date.now().toString() + Math.random().toString(36).slice(2),
-      type:type,
-      content:String(content).slice(0,MAX_CONTENT),
-      score:score,
-      signals:Array.isArray(signals) ? signals : [],
-      date:new Date().toISOString()
-    });
-    localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,MAX_HISTORY)));
-    renderHistory();
-  }catch(error){
-    alert("No se pudo guardar el historial. Revisá el almacenamiento disponible en tu navegador.");
-  }
-}
-
-/* ELIMINAR UN SOLO REGISTRO */
-function deleteHistoryItem(id){
-  if(!confirm("¿Querés eliminar solamente este análisis?")) return;
-
-  try{
-    const history = getHistory().filter(item => String(item.id) !== String(id));
-    localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
-    renderHistory();
-  }catch(error){
-    alert("No se pudo eliminar este registro.");
-  }
-}
-
-/* CREAR DETALLE */
-function createHistoryDetail(item){
-  const detail = document.createElement("div");
-  detail.className = "history-detail";
-
-  const contentTitle = document.createElement("strong");
-  contentTitle.textContent = item.type === "mensaje"
-    ? "Mensaje analizado:"
-    : "Enlace analizado:";
-
-  const content = document.createElement("p");
-  content.textContent = item.content || "Contenido no disponible.";
-
-  const signalsTitle = document.createElement("strong");
-  signalsTitle.textContent = "Señales detectadas:";
-
-  const list = document.createElement("ul");
-  list.className = "history-signals";
-
-  if(Array.isArray(item.signals) && item.signals.length){
-    item.signals.forEach(signal => {
-      const li = document.createElement("li");
-      li.textContent = signal;
-      list.appendChild(li);
-    });
-  }else{
-    const li = document.createElement("li");
-    li.textContent = "No se detectaron señales sospechosas.";
-    list.appendChild(li);
-  }
-
-  detail.appendChild(contentTitle);
-  detail.appendChild(content);
-  detail.appendChild(signalsTitle);
-  detail.appendChild(list);
-
-  return detail;
-}
-
-/* MOSTRAR HISTORIAL */
-function renderHistory(){
-  const container = document.getElementById("historyList");
+function saveHistory(item){
   const history = getHistory();
+  history.unshift(item);
+  history.splice(MAX_HISTORY);
+  try{
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  }catch(error){
+    console.warn("No se pudo guardar el historial.",error);
+  }
+  renderHistory();
+}
 
-  container.innerHTML = "";
+function renderHistory(){
+  const history = getHistory();
+  historyList.replaceChildren();
 
   if(history.length === 0){
     const empty = document.createElement("div");
-    empty.className = "history-empty";
-    empty.textContent = "Todavía no hay análisis guardados.";
-    container.appendChild(empty);
+    empty.className = "empty";
+    empty.textContent = "Todavía no tenés análisis guardados.";
+    historyList.appendChild(empty);
     return;
   }
 
-  history.forEach(item => {
-    const risk = getRisk(Number(item.score) || 0);
+  history.forEach((item,index) => {
     const card = document.createElement("div");
-    card.className = "history-item " + risk.className;
+    card.className = "history-item";
 
-    const heading = document.createElement("h3");
-    heading.textContent = risk.title;
+    const top = document.createElement("div");
+    top.className = "history-top";
 
-    const type = document.createElement("p");
-    type.textContent = item.type === "mensaje"
-      ? "✉️ Análisis de mensaje"
-      : "🔗 Análisis de enlace";
+    const type = document.createElement("strong");
+    type.textContent = item.type === "mensaje" ? "💬 Mensaje" : "🔗 Enlace";
+
+    const risk = document.createElement("span");
+    risk.className = riskClass(item.risk);
+    risk.textContent = riskLabel(item.risk);
+
+    top.append(type,risk);
 
     const date = document.createElement("div");
     date.className = "history-date";
-    const parsedDate = new Date(item.date);
-    date.textContent = isNaN(parsedDate.getTime())
-      ? "Fecha no disponible"
-      : parsedDate.toLocaleString("es-AR");
+    date.textContent = item.date ? formatDate(item.date) : "Fecha no disponible";
 
-    const preview = document.createElement("p");
-    preview.className = "history-preview";
-    const text = String(item.content || "");
-    preview.textContent = text.length > 150
-      ? text.slice(0,150) + "..."
-      : text;
+    const content = document.createElement("div");
+    content.className = "history-content";
+    content.textContent = item.content || "";
 
-    const detail = createHistoryDetail(item);
+    const details = document.createElement("div");
+    details.className = "history-details";
+    details.id = "history-detail-" + index;
+
+    const signalsTitle = document.createElement("strong");
+    signalsTitle.textContent = "Señales encontradas:";
+    details.appendChild(signalsTitle);
+
+    const signals = document.createElement("ul");
+
+    (Array.isArray(item.signals) ? item.signals : []).forEach(signal => {
+      const li = document.createElement("li");
+      li.textContent = signal;
+      signals.appendChild(li);
+    });
+
+    if(!item.signals || item.signals.length === 0){
+      const li = document.createElement("li");
+      li.textContent = "No se detectaron señales relevantes.";
+      signals.appendChild(li);
+    }
+
+    details.appendChild(signals);
+
+    const detailContent = document.createElement("p");
+    detailContent.textContent = "Contenido completo: " + (item.content || "");
+    details.appendChild(detailContent);
 
     const actions = document.createElement("div");
     actions.className = "history-actions";
 
-    const detailButton = document.createElement("button");
-    detailButton.className = "primary";
-    detailButton.textContent = "Ver detalle";
-    detailButton.addEventListener("click",() => {
-      const isVisible = detail.style.display === "block";
-      detail.style.display = isVisible ? "none" : "block";
-      detailButton.textContent = isVisible ? "Ver detalle" : "Ocultar detalle";
+    const toggle = document.createElement("button");
+    toggle.className = "secondary";
+    toggle.textContent = "Ver detalle";
+    toggle.addEventListener("click",() => {
+      const visible = details.style.display === "block";
+      details.style.display = visible ? "none" : "block";
+      toggle.textContent = visible ? "Ver detalle" : "Ocultar detalle";
     });
 
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "Eliminar";
-    deleteButton.addEventListener("click",() => {
-      deleteHistoryItem(item.id);
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Eliminar";
+    remove.addEventListener("click",() => {
+      const current = getHistory();
+      current.splice(index,1);
+      localStorage.setItem(HISTORY_KEY,JSON.stringify(current));
+      renderHistory();
     });
 
-    actions.appendChild(detailButton);
-    actions.appendChild(deleteButton);
-
-    card.appendChild(heading);
-    card.appendChild(type);
-    card.appendChild(date);
-    card.appendChild(preview);
-    card.appendChild(actions);
-    card.appendChild(detail);
-
-    container.appendChild(card);
+    actions.append(toggle,remove);
+    card.append(top,date,content,details,actions);
+    historyList.appendChild(card);
   });
 }
 
-function clearHistory(){
-  if(!confirm("¿Querés borrar todos los análisis guardados?")) return;
-  try{
-    localStorage.removeItem(HISTORY_KEY);
-    renderHistory();
-  }catch(error){
-    alert("No se pudo borrar el historial.");
-  }
-}
-
-/* REGLAS DE DETECCIÓN DE MENSAJES */
-const messageRules = [
-  {regex:/urgente|inmediatamente|ultima oportunidad|hoy mismo|lo antes posible|ahora mismo|en pocos minutos|tiempo limitado/,points:15,message:"Utiliza presión o urgencia."},
-  {regex:/contrasena|password|clave|codigo de seguridad|codigo de acceso|codigo sms|pin\b|token|clave bancaria/,points:25,message:"Menciona contraseñas o códigos de acceso."},
-  {regex:/ganaste|ganador|premio|sorteo|regalo|beneficio inesperado|reclama tu premio/,points:20,message:"Promete premios o beneficios inesperados."},
-  {regex:/cuenta(?:\s+\w+){0,3}\s+(?:sera|va a ser|puede ser)\s+(?:bloqueada|suspendida|cancelada)/,points:25,message:"Advierte sobre un supuesto bloqueo o suspensión de cuenta."},
-  {regex:/(?:bloquead[ao]|suspendid[ao]|cancelad[ao]|inhabilitad[ao])\s+(?:tu\s+)?cuenta|(?:bloquearemos|suspenderemos|cancelaremos)\s+(?:tu\s+)?cuenta|cuenta\s+(?:bloqueada|suspendida|cancelada)/,points:25,message:"Advierte sobre un supuesto bloqueo o suspensión de cuenta."},
-  {regex:/transferencia|pago pendiente|deuda pendiente|realiza el pago|realiza una transferencia|paga ahora|pagar ahora/,points:20,message:"Solicita realizar un pago o transferencia."},
-  {regex:/verifica tu identidad|confirma tus datos|actualiza tus datos|validar tu cuenta|completa tus datos|confirma tu identidad/,points:20,message:"Solicita verificar o actualizar información personal."},
-  {regex:/(?:ingresa|ingrese|entra|entre|accede|acceda|ingresá|accedé|hace clic|haz clic|pulsa|presiona).{0,45}(?:enlace|link|aqui|aca)/,points:10,message:"Invita a ingresar mediante un enlace."},
-  {regex:/actividad inusual|acceso no autorizado|inicio de sesion desconocido|detectamos un problema|movimiento sospechoso|actividad sospechosa/,points:20,message:"Menciona una supuesta actividad inusual o acceso no autorizado."},
-  {regex:/perderas el acceso|perdera el acceso|se cancelara el servicio|cancelacion del servicio|evita la suspension|perder tu cuenta/,points:20,message:"Amenaza con cancelar un servicio o quitar el acceso."}
-];
-
-const knownBrands = [
-  "paypal","netflix","amazon","mercado libre","mercado pago",
-  "banco nacion","bbva","santander","visa","mastercard",
-  "google","facebook","instagram","whatsapp"
-];
-
-const shortenedDomains = [
-  "bit.ly","tinyurl.com","t.co","is.gd","cutt.ly",
-  "rebrand.ly","shorturl.at","rb.gy","ow.ly","buff.ly"
-];
-
-/* EXTRAER ENLACES */
-function extractLinks(text){
-  const matches = text.match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+/gi) || [];
-  return [...new Set(matches.map(link => link.replace(/[.,!?;:)\]}]+$/g,""))];
-}
-
-/* NORMALIZAR DIRECCIONES */
-function normalizeUrl(value){
-  let url = value.trim();
-  if(url.startsWith("www.")) url = "https://" + url;
-  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
-  const parsed = new URL(url);
-  parsed.hash = "";
-  let pathname = parsed.pathname;
-  if(pathname.length > 1) pathname = pathname.replace(/\/+$/,"");
-  return parsed.protocol.toLowerCase() + "//" +
-    parsed.host.toLowerCase() + pathname + parsed.search;
-}
-
-/* ANALIZAR MENSAJES */
-function analyzeMessage(){
-  const message = document.getElementById("message").value.trim();
-  const result = document.getElementById("messageResult");
-
-  if(!message){
-    showEmpty(result,"Falta información. Pegá un mensaje para analizar.");
-    return;
-  }
-
-  const normalized = normalizeText(message);
+/* ANÁLISIS DE MENSAJES */
+function analyzeMessage(text){
+  const normalized = normalizeText(text);
   const signals = [];
   let score = 0;
 
-  messageRules.forEach(rule => {
-    if(rule.regex.test(normalized)){
-      signals.push(rule.message);
+  const rules = [
+    {
+      words:["urgente","inmediatamente","ahora mismo","ultima oportunidad","hoy mismo","cuanto antes","no esperes"],
+      signal:"Utiliza presión o urgencia.",
+      points:1
+    },
+    {
+      words:["contrasena","password","codigo de seguridad","codigo de acceso","codigo sms","token","pin de seguridad"],
+      signal:"Menciona contraseñas o códigos de acceso.",
+      points:2
+    },
+    {
+      words:["ganaste","ganador","premio","regalo","sorteo","beneficio exclusivo","recompensa"],
+      signal:"Promete premios o beneficios inesperados.",
+      points:2
+    },
+    {
+      words:["bloqueada","bloqueado","suspendida","suspendido","cerrar tu cuenta","perderas el acceso"],
+      signal:"Advierte sobre un supuesto bloqueo de cuenta.",
+      points:2
+    },
+    {
+      words:["verifica tu cuenta","verificar identidad","confirma tus datos","actualiza tus datos","valida tu cuenta"],
+      signal:"Solicita verificar o actualizar datos personales.",
+      points:2
+    },
+    {
+      words:["transferencia","deposito","pago pendiente","envia dinero","transferi dinero","comprobante de pago"],
+      signal:"Solicita realizar pagos o transferencias.",
+      points:1
+    },
+    {
+      words:["haz clic","hace clic","ingresa aqui","entra aqui","visita este enlace","accede al siguiente enlace"],
+      signal:"Invita a ingresar mediante un enlace.",
+      points:1
+    },
+    {
+      words:["banco","mercado pago","mercadopago","paypal","visa","mastercard","afip","arca"],
+      signal:"Menciona una entidad financiera o servicio conocido.",
+      points:1
+    },
+    {
+      words:["no compartas","mantene en secreto","mantén en secreto","no le digas a nadie"],
+      signal:"Intenta mantener la comunicación en secreto.",
+      points:1
+    },
+    {
+      words:["problema con tu cuenta","actividad sospechosa","acceso no autorizado","alerta de seguridad"],
+      signal:"Utiliza advertencias de seguridad para generar preocupación.",
+      points:1
+    }
+  ];
+
+  rules.forEach(rule => {
+    if(rule.words.some(word => normalized.includes(normalizeText(word)))){
+      signals.push(rule.signal);
       score += rule.points;
     }
   });
 
-  const links = extractLinks(message);
+  const links = extractLinks(text);
+
   if(links.length > 0){
     signals.push("El mensaje contiene enlaces. Verificá el dominio antes de ingresar.");
-    score += 15;
+    score += 1;
   }
 
-  const suspiciousContext =
-    /contrasena|clave|codigo|bloquead|suspend|urgente|premio|transferencia|pago|verifica|confirma/.test(normalized);
-
-  if(suspiciousContext){
-    const mentionedBrand = knownBrands.find(brand =>
-      normalized.includes(normalizeText(brand))
-    );
-    if(mentionedBrand){
-      signals.push("Menciona una marca conocida en un contexto que podría ser sospechoso.");
-      score += 15;
-    }
+  if(normalized.includes("http://")){
+    signals.push("Incluye un enlace que no utiliza HTTPS.");
+    score += 1;
   }
 
-  score = Math.min(score,100);
+  if(signals.length === 0){
+    signals.push("No se detectaron señales típicas de estafa en el texto.");
+  }
 
-  showResult(
-    result,
-    "Resultado del análisis del mensaje.",
-    score,
+  return {
+    risk:getRisk(score),
     signals,
-    links.length > 0
-      ? "También podés copiar los enlaces y analizarlos en la sección de abajo."
-      : "Este análisis utiliza señales orientativas y no garantiza que el mensaje sea legítimo."
-  );
-
-  saveHistory("mensaje",message,score,signals);
+    score
+  };
 }
 
-/* DOMINIOS OFICIALES */
-const brandDomains = {
-  "paypal":["paypal.com"],
-  "netflix":["netflix.com"],
-  "amazon":["amazon.com"],
-  "mercado libre":["mercadolibre.com","mercadolibre.com.ar"],
-  "mercado pago":["mercadopago.com","mercadopago.com.ar"],
-  "visa":["visa.com"],
-  "mastercard":["mastercard.com"],
-  "google":["google.com"],
-  "facebook":["facebook.com"],
-  "instagram":["instagram.com"],
-  "whatsapp":["whatsapp.com"],
-  "bbva":["bbva.com","bbva.com.ar"]
-};
+/* ANÁLISIS DE ENLACES */
+const shorteners = [
+  "bit.ly","tinyurl.com","t.co","goo.gl","is.gd",
+  "cutt.ly","ow.ly","rebrand.ly","rb.gy","shorturl.at"
+];
 
-/* ANALIZAR DIRECCIONES WEB */
-function inspectUrl(value){
+const knownBrands = [
+  "google","facebook","instagram","whatsapp","mercadolibre",
+  "mercadopago","paypal","netflix","amazon","apple",
+  "microsoft","bbva","santander","galicia","afip","arca"
+];
+
+const officialDomains = [
+  "google.com","facebook.com","instagram.com","whatsapp.com",
+  "mercadolibre.com.ar","mercadopago.com.ar","paypal.com",
+  "netflix.com","amazon.com","apple.com","microsoft.com",
+  "bbva.com.ar","santander.com.ar","bancogalicia.com.ar",
+  "arca.gob.ar"
+];
+
+function getHostname(url){
+  try{
+    return new URL(url).hostname.toLowerCase().replace(/^www\./,"");
+  }catch(error){
+    return "";
+  }
+}
+
+function isOfficialDomain(host,domain){
+  return host === domain || host.endsWith("." + domain);
+}
+
+function analyzeUrl(input){
+  let url = input.trim();
   const signals = [];
   let score = 0;
-  let url = value.trim();
 
-  if(url.startsWith("www.")) url = "https://" + url;
-  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if(!url){
+    return {error:"Ingresá un enlace para analizar."};
+  }
+
+  if(!/^https?:\/\//i.test(url)){
+    url = "https://" + url;
+  }
 
   let parsed;
+
   try{
     parsed = new URL(url);
   }catch(error){
-    return {valid:false,score:100,signals:["La dirección ingresada no es válida."]};
+    return {error:"El enlace ingresado no tiene un formato válido."};
   }
 
-  const host = parsed.hostname.toLowerCase();
+  if(!["http:","https:"].includes(parsed.protocol)){
+    return {error:"El enlace debe utilizar HTTP o HTTPS."};
+  }
 
-  if(parsed.protocol !== "https:"){
-    score += 25;
+  const host = parsed.hostname.toLowerCase().replace(/^www\./,"");
+
+  if(!host || !host.includes(".")){
+    return {error:"No se pudo identificar el dominio del enlace."};
+  }
+
+  if(parsed.protocol === "http:"){
     signals.push("El enlace no utiliza HTTPS.");
+    score += 2;
   }
 
-  if(shortenedDomains.includes(host)){
-    score += 35;
-    signals.push("Utiliza un acortador que oculta el destino final.");
-  }
-
-  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
-    score += 35;
-    signals.push("La dirección utiliza una IP en lugar de un dominio habitual.");
+  if(shorteners.includes(host)){
+    signals.push("El enlace utiliza un acortador y oculta su destino final.");
+    score += 2;
   }
 
   if(host.includes("xn--")){
-    score += 35;
-    signals.push("El dominio contiene caracteres especiales que podrían imitar otro sitio.");
-  }
-
-  if(host.endsWith(".example")){
-    score += 40;
-    signals.push("El dominio utiliza una extensión reservada para ejemplos.");
+    signals.push("El dominio utiliza caracteres codificados que podrían ocultar su apariencia.");
+    score += 2;
   }
 
   if(host.split(".").length >= 5){
-    score += 15;
-    signals.push("El dominio tiene una estructura inusualmente larga.");
+    signals.push("El dominio contiene varios subdominios.");
+    score += 1;
   }
 
-  for(const brand in brandDomains){
-    const compactBrand = normalizeText(brand).replace(/\s/g,"");
-    const compactHost = host.replace(/[^a-z0-9]/g,"");
+  if(host.includes("-")){
+    signals.push("El dominio contiene guiones, una característica que conviene revisar.");
+    score += 1;
+  }
 
-    if(compactHost.includes(compactBrand)){
-      const officialDomains = brandDomains[brand];
-      const isOfficial = officialDomains.some(domain =>
-        host === domain || host.endsWith("." + domain)
-      );
+  if(/\d+\.\d+\.\d+\.\d+/.test(host)){
+    signals.push("El enlace utiliza una dirección IP en lugar de un dominio habitual.");
+    score += 2;
+  }
 
-      if(!isOfficial){
-        score += 40;
-        signals.push("Podría estar intentando suplantar a una marca conocida: " + brand + ".");
-      }
-      break;
+  const suspiciousWords = [
+    "login","verificar","seguridad","premio","regalo",
+    "banco","cuenta","actualizar","soporte","urgente",
+    "validar","confirmar","password","secure"
+  ];
+
+  if(suspiciousWords.some(word => host.includes(word))){
+    signals.push("El dominio contiene palabras frecuentes en páginas de engaño.");
+    score += 1;
+  }
+
+  const brand = knownBrands.find(name => host.includes(name));
+
+  if(brand){
+    const official = officialDomains.some(domain => isOfficialDomain(host,domain));
+
+    if(!official){
+      signals.push("El dominio podría estar intentando suplantar a una marca conocida: " + brand + ".");
+      score += 3;
     }
   }
 
-  if(/login|verify|verification|secure|account|update|password|premio|bono|regalo|banking/i.test(host)){
-    score += 15;
-    signals.push("El dominio contiene palabras frecuentemente utilizadas en engaños.");
+  if(signals.length === 0){
+    signals.push("No se detectaron señales técnicas evidentes en el enlace.");
   }
 
-  if(parsed.username || parsed.password){
-    score += 40;
-    signals.push("La dirección contiene datos antes del dominio que pueden resultar engañosos.");
-  }
-
-  return {valid:true,score:Math.min(score,100),signals:signals};
+  return {
+    url,
+    host,
+    risk:getRisk(score),
+    signals,
+    score
+  };
 }
 
-/* CLASIFICAR RIESGO */
-function getRisk(score){
-  if(score >= 50) return {title:"🔴 Riesgo alto",className:"risk-high"};
-  if(score >= 25) return {title:"🟠 Riesgo medio",className:"risk-medium"};
-  return {title:"🟢 Riesgo bajo",className:"risk-low"};
+/* BASE DE DATOS PHISHTANK */
+async function loadPhishingDatabase(){
+  if(phishingLoaded || phishingLoadFailed) return;
+
+  try{
+    const response = await fetch("./data/phishtank.json",{cache:"no-store"});
+
+    if(!response.ok){
+      throw new Error("No se pudo cargar la base de datos.");
+    }
+
+    const data = await response.json();
+
+    phishingDatabase = Array.isArray(data) ? data :
+      Array.isArray(data.results) ? data.results : [];
+
+    phishingLoaded = true;
+    phishStatus.textContent = "Base de phishing cargada correctamente.";
+  }catch(error){
+    phishingLoadFailed = true;
+    phishStatus.textContent = "No se pudo consultar la base de phishing. Se realizará un análisis orientativo.";
+  }
+}
+
+function findPhishingMatch(url){
+  if(!phishingLoaded) return null;
+
+  const normalized = normalizeUrl(url);
+
+  return phishingDatabase.find(item => {
+    if(!item || !item.url) return false;
+    return normalizeUrl(item.url) === normalized;
+  }) || null;
+}
+
+function normalizeUrl(value){
+  try{
+    const parsed = new URL(value);
+    parsed.hash = "";
+    return parsed.href.replace(/\/$/,"").toLowerCase();
+  }catch(error){
+    return String(value || "").trim().toLowerCase().replace(/\/$/,"");
+  }
 }
 
 /* MOSTRAR RESULTADOS */
-function showResult(element,title,score,signals,extra){
-  const risk = getRisk(score);
-  element.innerHTML = "";
+function showResult(container,result,type,content){
+  container.replaceChildren();
+  container.style.display = "block";
+
+  if(result.error){
+    const error = document.createElement("p");
+    error.textContent = result.error;
+    container.appendChild(error);
+    return;
+  }
 
   const heading = document.createElement("h3");
-  heading.textContent = risk.title;
+  heading.textContent = "Resultado del análisis";
+  container.appendChild(heading);
 
-  const description = document.createElement("p");
-  description.textContent = title;
+  const risk = document.createElement("div");
+  risk.className = "risk " + riskClass(result.risk);
+  risk.textContent = riskLabel(result.risk);
+  container.appendChild(risk);
+
+  const title = document.createElement("strong");
+  title.textContent = "Señales encontradas:";
+  container.appendChild(title);
 
   const list = document.createElement("ul");
 
-  if(signals.length === 0){
-    const item = document.createElement("li");
-    item.textContent = "No se detectaron señales sospechosas con las reglas actuales.";
-    list.appendChild(item);
-  }else{
-    signals.forEach(signal => {
-      const item = document.createElement("li");
-      item.textContent = signal;
-      list.appendChild(item);
-    });
-  }
+  result.signals.forEach(signal => {
+    const li = document.createElement("li");
+    li.textContent = signal;
+    list.appendChild(li);
+  });
 
-  element.className = "result " + risk.className;
-  element.appendChild(heading);
-  element.appendChild(description);
-  element.appendChild(list);
+  container.appendChild(list);
 
-  if(extra){
-    const note = document.createElement("p");
-    note.textContent = extra;
-    element.appendChild(note);
-  }
+  if(result.phishingMatch){
+    const warning = document.createElement("p");
+    warning.className = "high";
+    warning.textContent = "⚠️ Este enlace figura en la base de datos de phishing de PhishTank.";
+    container.appendChild(warning);
 
-  element.style.display = "block";
-}
-
-function showEmpty(element,message){
-  element.className = "result";
-  element.textContent = message;
-  element.style.display = "block";
-}
-
-/* CONSULTAR PHISHTANK */
-async function checkPhishTank(value){
-  const response = await fetch("./data/phishtank.json",{cache:"no-store"});
-  if(!response.ok) throw new Error("No se pudo descargar la base de PhishTank.");
-
-  const records = await response.json();
-  if(!Array.isArray(records)) throw new Error("La base de datos no tiene el formato esperado.");
-
-  const searchedUrl = normalizeUrl(value);
-
-  for(const item of records){
-    if(!item || !item.url) continue;
-    try{
-      if(normalizeUrl(item.url) === searchedUrl) return item;
-    }catch(error){
-      continue;
+    if(result.phishingMatch.detail && /^https:\/\//i.test(result.phishingMatch.detail)){
+      const link = document.createElement("a");
+      link.href = result.phishingMatch.detail;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Consultar reporte en PhishTank";
+      link.style.color = "#70cfff";
+      container.appendChild(link);
     }
   }
-  return null;
+
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "Este análisis utiliza señales orientativas y no garantiza que el contenido sea legítimo o seguro.";
+  container.appendChild(note);
+
+  saveHistory({
+    type,
+    content:String(content).slice(0,MAX_CONTENT),
+    risk:result.risk,
+    signals:result.signals,
+    date:new Date().toISOString()
+  });
 }
 
-/* ANALIZAR ENLACE */
-async function analyzeLink(){
-  const value = document.getElementById("link").value.trim();
-  const result = document.getElementById("linkResult");
+/* BOTÓN ANALIZAR MENSAJE */
+document.getElementById("analyzeMessage").addEventListener("click",() => {
+  const text = messageInput.value.trim();
 
-  if(!value){
-    showEmpty(result,"Falta información. Pegá un enlace para analizar.");
+  if(!text){
+    messageResult.style.display = "block";
+    messageResult.textContent = "Pegá un mensaje antes de analizarlo.";
     return;
   }
 
-  const analysis = inspectUrl(value);
+  const result = analyzeMessage(text);
+  showResult(messageResult,result,"mensaje",text);
+});
 
-  if(!analysis.valid){
-    showResult(result,"No se pudo analizar el enlace.",100,analysis.signals,
-      "Revisá que la dirección esté escrita correctamente.");
-    saveHistory("enlace",value,100,analysis.signals);
+/* BOTÓN ANALIZAR ENLACE */
+document.getElementById("analyzeUrl").addEventListener("click",async () => {
+  const text = urlInput.value.trim();
+
+  if(!text){
+    urlResult.style.display = "block";
+    urlResult.textContent = "Pegá un enlace antes de analizarlo.";
     return;
   }
 
-  result.className = "result";
-  result.style.display = "block";
-  result.textContent = "Analizando el enlace y consultando la base de phishing...";
+  const result = analyzeUrl(text);
 
-  const signals = [...analysis.signals];
-  let score = analysis.score;
-  let extra = "";
-
-  try{
-    const match = await checkPhishTank(value);
-
-    if(match){
-      score = 100;
-      signals.push("¡ATENCIÓN! Este enlace figura en la base de PhishTank como phishing verificado y activo.");
-      extra = "No ingreses datos personales ni contraseñas en este sitio.";
-
-      showResult(result,"Se encontró una coincidencia en la base de PhishTank.",score,signals,extra);
-
-      if(match.detail && /^https:\/\//i.test(match.detail)){
-        const report = document.createElement("p");
-        const link = document.createElement("a");
-        link.href = match.detail;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Ver reporte en PhishTank";
-        report.appendChild(link);
-        result.appendChild(report);
-      }
-
-      saveHistory("enlace",value,score,signals);
-      return;
-    }
-
-    extra = "Sin coincidencias en la base de PhishTank. Esto NO significa que el sitio sea seguro. La base contiene reportes de phishing verificados y activos.";
-  }catch(error){
-    extra = "No se pudo consultar PhishTank en este momento. Se muestra solamente el análisis de señales del enlace.";
+  if(result.error){
+    showResult(urlResult,result,"enlace",text);
+    return;
   }
 
-  showResult(result,"Resultado del análisis del enlace.",score,signals,extra);
-  saveHistory("enlace",value,score,signals);
-}
+  phishStatus.textContent = "Consultando base de datos de phishing...";
 
-/* BORRAR CAMPOS */
-function clearMessage(){
-  document.getElementById("message").value = "";
-  const result = document.getElementById("messageResult");
-  result.style.display = "none";
-  result.innerHTML = "";
-}
+  await loadPhishingDatabase();
 
-function clearLink(){
-  document.getElementById("link").value = "";
-  const result = document.getElementById("linkResult");
-  result.style.display = "none";
-  result.innerHTML = "";
-}
+  const match = findPhishingMatch(result.url);
+
+  if(match){
+    result.phishingMatch = match;
+    result.signals.unshift("Coincidencia encontrada en la base de datos de PhishTank.");
+    result.risk = "alto";
+  }
+
+  showResult(urlResult,result,"enlace",text);
+});
+
+/* BOTONES BORRAR */
+document.getElementById("clearMessage").addEventListener("click",() => {
+  messageInput.value = "";
+  messageResult.replaceChildren();
+  messageResult.style.display = "none";
+});
+
+document.getElementById("clearUrl").addEventListener("click",() => {
+  urlInput.value = "";
+  urlResult.replaceChildren();
+  urlResult.style.display = "none";
+  phishStatus.textContent = "";
+});
+
+/* BORRAR HISTORIAL */
+document.getElementById("clearHistory").addEventListener("click",() => {
+  if(confirm("¿Querés borrar todo el historial de análisis?")){
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  }
+});
 
 /* COMPARTIR */
-async function sharePage(){
-  const shareData = {
-    title:"¿Es seguro?",
-    text:"Analizá mensajes y enlaces sospechosos antes de hacer clic.",
-    url:window.location.href
-  };
+if(navigator.share){
+  const shareButton = document.createElement("button");
+  shareButton.className = "secondary";
+  shareButton.textContent = "Compartir ¿Es seguro?";
+  shareButton.addEventListener("click",async () => {
+    try{
+      await navigator.share({
+        title:"¿Es seguro?",
+        text:"Analizá mensajes y enlaces sospechosos antes de hacer clic.",
+        url:location.href
+      });
+    }catch(error){}
+  });
 
-  try{
-    if(navigator.share){
-      await navigator.share(shareData);
-    }else if(navigator.clipboard){
-      await navigator.clipboard.writeText(shareData.url);
-      alert("¡Enlace copiado! Ya podés compartirlo.");
-    }else{
-      prompt("Copiá este enlace para compartir:",shareData.url);
-    }
-  }catch(error){
-    if(error.name !== "AbortError") alert("No se pudo compartir el enlace.");
-  }
+  document.querySelector("footer").appendChild(shareButton);
 }
 
-/* CONECTAR BOTONES */
-document.getElementById("analyzeMessage").addEventListener("click",analyzeMessage);
-document.getElementById("analyzeLink").addEventListener("click",analyzeLink);
-document.getElementById("clearMessage").addEventListener("click",clearMessage);
-document.getElementById("clearLink").addEventListener("click",clearLink);
-document.getElementById("clearHistory").addEventListener("click",clearHistory);
-document.getElementById("sharePage").addEventListener("click",sharePage);
-
-/* CARGAR HISTORIAL AL ABRIR */
+/* INICIO */
 renderHistory();
+loadPhishingDatabase();
 </script>
+
 </body>
 </html>
