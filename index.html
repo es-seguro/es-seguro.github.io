@@ -190,6 +190,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 .historial-acciones button{padding:8px 11px;font-size:12px}
 .vacio{color:var(--suave);font-size:14px;padding:12px 0}
+.opcion-privacidad{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--texto);
+  font-size:13px;
+  line-height:1.5;
+  margin:12px 0;
+}
+.opcion-privacidad input{
+  width:19px;
+  height:19px;
+  margin:1px 0 0;
+  flex-shrink:0;
+  accent-color:var(--celeste);
+}
 footer{
   text-align:center;
   color:var(--suave);
@@ -212,7 +228,7 @@ a{color:var(--celeste)}
   <div class="logo">🛡️</div>
   <h1>¿Es <span>seguro?</span></h1>
   <p>Analizá mensajes y enlaces sospechosos antes de hacer clic.</p>
-  <div class="version">VERSIÓN 2.1</div>
+  <div class="version">VERSIÓN 2.2</div>
 </header>
 
 <main>
@@ -231,7 +247,7 @@ a{color:var(--celeste)}
 
   <div class="botones">
     <button type="button" class="btn-secundario" id="btnBorrarMensaje">Borrar</button>
-    <button type="button" class="btn-secundario" id="btnCompartirMensaje">Compartir</button>
+    <button type="button" class="btn-secundario" id="btnCompartirMensaje">Compartir resultado</button>
   </div>
 
   <div id="resultadoMensaje" class="resultado" aria-live="polite"></div>
@@ -252,7 +268,7 @@ a{color:var(--celeste)}
 
   <div class="botones">
     <button type="button" class="btn-secundario" id="btnBorrarEnlace">Borrar</button>
-    <button type="button" class="btn-secundario" id="btnCompartirEnlace">Compartir</button>
+    <button type="button" class="btn-secundario" id="btnCompartirEnlace">Compartir resultado</button>
   </div>
 
   <div id="resultadoEnlace" class="resultado" aria-live="polite"></div>
@@ -272,10 +288,20 @@ a{color:var(--celeste)}
 
 <section class="card">
   <h2>📋 Historial de análisis</h2>
-  <p class="descripcion">Se guardan los últimos 10 análisis en este dispositivo.</p>
+  <p class="descripcion">
+    Se guardan los últimos 10 análisis en este dispositivo.
+    Por privacidad, inicialmente se conserva solo un resumen del contenido.
+  </p>
+
+  <label class="opcion-privacidad">
+    <input type="checkbox" id="guardarCompleto">
+    <span>Quiero guardar el contenido completo de mis análisis en este dispositivo.</span>
+  </label>
+
   <div id="historial">
     <div class="vacio">Todavía no hay análisis guardados.</div>
   </div>
+
   <div class="botones">
     <button type="button" class="btn-secundario" id="btnActualizarHistorial">Actualizar</button>
     <button type="button" class="btn-peligro" id="btnBorrarHistorial">Borrar historial</button>
@@ -287,9 +313,14 @@ a{color:var(--celeste)}
   <p class="descripcion">
     Los análisis de mensajes se realizan localmente en tu navegador.
     El historial se guarda en el almacenamiento local de este dispositivo.
-    La consulta de la base de phishing utiliza el archivo local disponible
-    en la aplicación. No se garantiza que una página sea segura solamente
-    porque no aparezcan alertas.
+    Por defecto, se guarda una versión resumida del contenido.
+    Si activás el almacenamiento completo, los textos podrán quedar guardados
+    en el navegador hasta que los elimines.
+  </p>
+  <p class="descripcion">
+    La consulta de PhishTank utiliza el archivo local de la aplicación.
+    Una coincidencia exacta con la dirección registrada es una señal de riesgo,
+    pero una ausencia de coincidencias no garantiza que una página sea segura.
   </p>
   <p class="descripcion">
     Nunca compartas contraseñas, códigos de verificación ni datos bancarios
@@ -300,43 +331,181 @@ a{color:var(--celeste)}
 </main>
 
 <footer>
-  ¿Es seguro? · Protección digital<br>
+  ¿Es seguro? · Protección digital · Versión 2.2<br>
   Herramienta orientativa. No reemplaza una verificación profesional.
 </footer>
 
 <script>
 "use strict";
 
-const STORAGE_KEY = "esSeguroHistorial21";
+/* =====================================================
+   CONFIGURACIÓN
+===================================================== */
+
+const STORAGE_KEY = "esSeguroHistorial22";
+const STORAGE_ANTERIOR = "esSeguroHistorial21";
 
 let phishingDB = [];
 let baseDisponible = false;
 
-const marcas = {
-  "paypal":["paypal.com"],
-  "bbva":["bbva.com","bbva.com.ar","bbva.es"],
-  "mercado pago":["mercadopago.com","mercadopago.com.ar"],
-  "mercadolibre":["mercadolibre.com","mercadolibre.com.ar"],
-  "google":["google.com"],
-  "facebook":["facebook.com"],
-  "instagram":["instagram.com"],
-  "whatsapp":["whatsapp.com"],
-  "microsoft":["microsoft.com"],
-  "apple":["apple.com"],
-  "amazon":["amazon.com","amazon.com.ar"],
-  "netflix":["netflix.com"],
-  "banco nación":["bna.com.ar"],
-  "santander":["santander.com.ar","santander.com"],
-  "galicia":["galicia.ar","bancogalicia.com.ar"],
-  "afip":["afip.gob.ar"],
-  "arca":["arca.gob.ar"],
-  "anses":["anses.gob.ar"]
-};
+let ultimoAnalisisMensaje = null;
+let ultimoAnalisisEnlace = null;
+
+/* =====================================================
+   MARCAS Y DOMINIOS OFICIALES
+===================================================== */
+
+const marcas = [
+  {
+    nombre:"PayPal",
+    indicadores:["paypal"],
+    dominios:["paypal.com"]
+  },
+  {
+    nombre:"BBVA",
+    indicadores:["bbva"],
+    dominios:["bbva.com","bbva.com.ar","bbva.es"]
+  },
+  {
+    nombre:"Mercado Pago",
+    indicadores:["mercadopago"],
+    dominios:["mercadopago.com","mercadopago.com.ar"]
+  },
+  {
+    nombre:"Mercado Libre",
+    indicadores:["mercadolibre"],
+    dominios:["mercadolibre.com","mercadolibre.com.ar"]
+  },
+  {
+    nombre:"Banco Nación",
+    indicadores:["bna","bancodelanacion"],
+    dominios:["bna.com.ar"]
+  },
+  {
+    nombre:"Banco Provincia",
+    indicadores:["bancoprovincia","bancoprovincia"],
+    dominios:["bancoprovincia.com.ar"]
+  },
+  {
+    nombre:"Banco Galicia",
+    indicadores:["galicia","bancogalicia"],
+    dominios:["galicia.ar","bancogalicia.com.ar"]
+  },
+  {
+    nombre:"Santander",
+    indicadores:["santander"],
+    dominios:["santander.com.ar","santander.com"]
+  },
+  {
+    nombre:"Banco Macro",
+    indicadores:["macro"],
+    dominios:["macro.com.ar"]
+  },
+  {
+    nombre:"ICBC",
+    indicadores:["icbc"],
+    dominios:["icbc.com.ar","icbc.com"]
+  },
+  {
+    nombre:"HSBC",
+    indicadores:["hsbc"],
+    dominios:["hsbc.com.ar","hsbc.com"]
+  },
+  {
+    nombre:"Supervielle",
+    indicadores:["supervielle"],
+    dominios:["supervielle.com.ar"]
+  },
+  {
+    nombre:"Brubank",
+    indicadores:["brubank"],
+    dominios:["brubank.com"]
+  },
+  {
+    nombre:"Ualá",
+    indicadores:["uala"],
+    dominios:["uala.com.ar"]
+  },
+  {
+    nombre:"Naranja X",
+    indicadores:["naranjax"],
+    dominios:["naranjax.com"]
+  },
+  {
+    nombre:"Personal Pay",
+    indicadores:["personalpay"],
+    dominios:["personalpay.com.ar"]
+  },
+  {
+    nombre:"MODO",
+    indicadores:["modo"],
+    dominios:["modo.com.ar"]
+  },
+  {
+    nombre:"Google",
+    indicadores:["google"],
+    dominios:["google.com"]
+  },
+  {
+    nombre:"Facebook",
+    indicadores:["facebook"],
+    dominios:["facebook.com"]
+  },
+  {
+    nombre:"Instagram",
+    indicadores:["instagram"],
+    dominios:["instagram.com"]
+  },
+  {
+    nombre:"WhatsApp",
+    indicadores:["whatsapp"],
+    dominios:["whatsapp.com"]
+  },
+  {
+    nombre:"Microsoft",
+    indicadores:["microsoft","outlook"],
+    dominios:["microsoft.com","outlook.com"]
+  },
+  {
+    nombre:"Apple",
+    indicadores:["apple","icloud"],
+    dominios:["apple.com","icloud.com"]
+  },
+  {
+    nombre:"Amazon",
+    indicadores:["amazon"],
+    dominios:["amazon.com","amazon.com.ar"]
+  },
+  {
+    nombre:"Netflix",
+    indicadores:["netflix"],
+    dominios:["netflix.com"]
+  },
+  {
+    nombre:"AFIP",
+    indicadores:["afip"],
+    dominios:["afip.gob.ar"]
+  },
+  {
+    nombre:"ARCA",
+    indicadores:["arca"],
+    dominios:["arca.gob.ar"]
+  },
+  {
+    nombre:"ANSES",
+    indicadores:["anses"],
+    dominios:["anses.gob.ar"]
+  }
+];
 
 const acortadores = [
   "bit.ly","tinyurl.com","t.co","goo.gl","ow.ly",
   "is.gd","cutt.ly","rebrand.ly","shorturl.at","rb.gy"
 ];
+
+/* =====================================================
+   FUNCIONES GENERALES
+===================================================== */
 
 function obtenerElemento(id){
   return document.getElementById(id);
@@ -394,13 +563,33 @@ function mostrarResultado(contenedor,resultado){
   contenedor.classList.add("visible");
 }
 
+/* =====================================================
+   HISTORIAL Y PRIVACIDAD
+===================================================== */
+
+function obtenerHistorial(){
+  try{
+    const datos=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    return Array.isArray(datos)?datos:[];
+  }catch(error){
+    return [];
+  }
+}
+
 function guardarHistorial(tipo,contenido,resultado){
   let historial=obtenerHistorial();
 
+  const guardarCompleto=obtenerElemento("guardarCompleto").checked;
+
+  const contenidoGuardado=guardarCompleto
+    ? contenido
+    : String(contenido).slice(0,140);
+
   historial.unshift({
-    id:Date.now()+Math.random(),
+    id:Date.now()+"-"+Math.random().toString(36).slice(2,8),
     tipo:tipo,
-    contenido:contenido,
+    contenido:contenidoGuardado,
+    contenidoCompleto:guardarCompleto,
     puntaje:resultado.puntaje,
     senales:resultado.senales,
     resumen:resultado.resumen,
@@ -413,22 +602,47 @@ function guardarHistorial(tipo,contenido,resultado){
     localStorage.setItem(STORAGE_KEY,JSON.stringify(historial));
   }catch(error){
     console.warn("No se pudo guardar el historial:",error);
+    alert("No se pudo guardar el análisis. Puede faltar espacio de almacenamiento.");
   }
 
   mostrarHistorial();
 }
 
-function obtenerHistorial(){
+function migrarHistorialAnterior(){
   try{
-    const datos=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-    return Array.isArray(datos)?datos:[];
+    const actual=localStorage.getItem(STORAGE_KEY);
+
+    if(actual!==null)return;
+
+    const anterior=JSON.parse(localStorage.getItem(STORAGE_ANTERIOR)||"[]");
+
+    if(!Array.isArray(anterior)||!anterior.length)return;
+
+    const migrado=anterior.slice(0,10).map(function(item){
+      return {
+        id:item.id||Date.now()+"-"+Math.random().toString(36).slice(2,8),
+        tipo:item.tipo||"Análisis",
+        contenido:String(item.contenido||"").slice(0,140),
+        contenidoCompleto:false,
+        puntaje:Number(item.puntaje)||0,
+        senales:Array.isArray(item.senales)?item.senales:[],
+        resumen:item.resumen||"",
+        fecha:item.fecha||""
+      };
+    });
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(migrado));
+
+    /* Se elimina la copia antigua que podía contener textos completos. */
+    localStorage.removeItem(STORAGE_ANTERIOR);
+
   }catch(error){
-    return [];
+    console.warn("No se pudo migrar el historial anterior:",error);
   }
 }
 
 /* =====================================================
-   ANÁLISIS DE MENSAJES - PUNTUACIÓN CORREGIDA
+   ANÁLISIS DE MENSAJES
 ===================================================== */
 
 function analizarTexto(texto){
@@ -448,125 +662,67 @@ function analizarTexto(texto){
   }
 
   const urgencia=detectar([
-    "urgente",
-    "inmediatamente",
-    "última oportunidad",
-    "ultima oportunidad",
-    "ultimo aviso",
-    "último aviso",
-    "hoy mismo",
-    "actúa ahora",
-    "actua ahora",
-    "ingresá ahora",
-    "ingresa ahora",
-    "en las próximas horas",
-    "en las proximas horas",
-    "antes de que expire",
-    "tiempo limitado"
+    "urgente","inmediatamente","última oportunidad",
+    "ultima oportunidad","ultimo aviso","último aviso",
+    "hoy mismo","actúa ahora","actua ahora",
+    "ingresá ahora","ingresa ahora",
+    "en las próximas horas","en las proximas horas",
+    "antes de que expire","tiempo limitado"
   ],18,"Utiliza presión o urgencia para que actúes rápidamente.");
 
   const credenciales=detectar([
-    "contraseña",
-    "contrasena",
-    "password",
-    "código de acceso",
-    "codigo de acceso",
-    "código de verificación",
-    "codigo de verificacion",
-    "token",
-    "clave",
-    "pin de seguridad"
+    "contraseña","contrasena","password",
+    "código de acceso","codigo de acceso",
+    "código de verificación","codigo de verificacion",
+    "token","clave","pin de seguridad"
   ],25,"Menciona contraseñas, claves o códigos de acceso.");
 
   const premio=detectar([
-    "premio",
-    "ganaste",
-    "ganador",
-    "sorteo",
-    "regalo",
-    "recompensa",
-    "has sido seleccionado",
-    "fuiste seleccionado",
-    "felicitaciones",
-    "resultaste ganador",
-    "premio disponible"
+    "premio","ganaste","ganador","sorteo",
+    "regalo","recompensa","has sido seleccionado",
+    "fuiste seleccionado","felicitaciones",
+    "resultaste ganador","premio disponible"
   ],20,"Promete premios, regalos o recompensas inesperadas.");
 
   const bloqueo=detectar([
-    "bloqueada",
-    "bloqueado",
-    "será suspendida",
-    "sera suspendida",
-    "suspensión",
-    "suspension",
-    "cuenta suspendida",
-    "cuenta será cerrada",
-    "cuenta sera cerrada",
-    "evitar el bloqueo",
-    "evitar la suspensión",
-    "evitar la suspension"
+    "bloqueada","bloqueado","será suspendida",
+    "sera suspendida","suspensión","suspension",
+    "cuenta suspendida","cuenta será cerrada",
+    "cuenta sera cerrada","evitar el bloqueo",
+    "evitar la suspensión","evitar la suspension"
   ],25,"Amenaza con bloquear, suspender o cerrar una cuenta.");
 
   const dinero=detectar([
-    "transferencia",
-    "transferí",
-    "transferi",
-    "depositá",
-    "deposita",
-    "envía dinero",
-    "envia dinero",
-    "pago pendiente",
-    "realizar un pago",
-    "cbu",
-    "alias bancario"
+    "transferencia","transferí","transferi",
+    "depositá","deposita","envía dinero",
+    "envia dinero","pago pendiente",
+    "realizar un pago","cbu","alias bancario"
   ],18,"Solicita transferencias, depósitos o movimientos de dinero.");
 
   const datos=detectar([
-    "verificá tus datos",
-    "verifica tus datos",
-    "confirmá tu identidad",
-    "confirma tu identidad",
-    "validar cuenta",
-    "actualizar tus datos",
-    "ingresá tus datos",
-    "ingresa tus datos",
-    "datos personales",
-    "datos bancarios",
-    "información personal",
-    "informacion personal",
-    "confirmar tus datos",
-    "verificar tus datos",
+    "verificá tus datos","verifica tus datos",
+    "confirmá tu identidad","confirma tu identidad",
+    "validar cuenta","actualizar tus datos",
+    "ingresá tus datos","ingresa tus datos",
+    "datos personales","datos bancarios",
+    "información personal","informacion personal",
+    "confirmar tus datos","verificar tus datos",
     "completar tus datos"
   ],23,"Solicita verificar o entregar datos personales o bancarios.");
 
   const secreto=detectar([
-    "no compartas",
-    "no le digas a nadie",
-    "mantener en secreto",
-    "confidencial",
-    "no informes"
+    "no compartas","no le digas a nadie",
+    "mantener en secreto","confidencial","no informes"
   ],12,"Incluye indicaciones de secreto o de no informar a otras personas.");
 
   const llamadaAccion=detectar([
-    "hacé clic",
-    "hace clic",
-    "ingresá aquí",
-    "ingresa aqui",
-    "abrí este enlace",
-    "abri este enlace",
-    "entrar aquí",
-    "entrar aqui",
-    "ingresá al enlace",
-    "ingresa al enlace",
-    "entrar al enlace",
-    "abrí el enlace",
-    "abri el enlace",
-    "reclamá",
-    "reclama",
-    "reclamar tu premio",
-    "reclamar el premio",
-    "retirar tu premio",
-    "cobrar el premio"
+    "hacé clic","hace clic","ingresá aquí",
+    "ingresa aqui","abrí este enlace","abri este enlace",
+    "entrar aquí","entrar aqui","ingresá al enlace",
+    "ingresa al enlace","entrar al enlace",
+    "abrí el enlace","abri el enlace",
+    "reclamá","reclama","reclamar tu premio",
+    "reclamar el premio","retirar tu premio","cobrar el premio"
   ],12,"Invita a ingresar a un enlace o realizar una acción para reclamar algo.");
 
   const enlaces=extraerEnlaces(texto);
@@ -576,28 +732,22 @@ function analizarTexto(texto){
     senales.push("El mensaje contiene uno o más enlaces que conviene revisar.");
   }
 
-  /*
-    Refuerzo por combinación de señales.
-    Las señales individuales ya suman puntos.
-    Este refuerzo reconoce patrones habituales de engaño.
-  */
-
-  if(premio && (datos || llamadaAccion)){
+  if(premio&&(datos||llamadaAccion)){
     puntaje+=15;
     senales.push("Combina una promesa de premio con una solicitud de datos o una acción para reclamarlo.");
   }
 
-  if(bloqueo && (credenciales || datos)){
+  if(bloqueo&&(credenciales||datos)){
     puntaje+=15;
     senales.push("Combina una amenaza sobre la cuenta con una solicitud de información sensible.");
   }
 
-  if(urgencia && (credenciales || datos || llamadaAccion)){
+  if(urgencia&&(credenciales||datos||llamadaAccion)){
     puntaje+=10;
     senales.push("Presiona para actuar rápidamente mientras solicita información o una acción.");
   }
 
-  if(dinero && (urgencia || secreto || datos)){
+  if(dinero&&(urgencia||secreto||datos)){
     puntaje+=10;
     senales.push("Combina solicitudes relacionadas con dinero y otras señales de manipulación.");
   }
@@ -657,12 +807,16 @@ function normalizarURL(entrada){
     throw new Error("La dirección ingresada no parece ser válida.");
   }
 
-  if(!["http:","https:"].includes(url.protocol)){
+  if(!["https:","http:"].includes(url.protocol)){
     throw new Error("El tipo de dirección ingresada no está permitido.");
   }
 
   if(!url.hostname||!url.hostname.includes(".")){
     throw new Error("No se pudo reconocer el dominio.");
+  }
+
+  if(url.username||url.password){
+    throw new Error("La dirección contiene datos de acceso no permitidos.");
   }
 
   return url;
@@ -714,13 +868,34 @@ async function cargarBasePhishing(){
   }
 }
 
+/*
+  VERSIÓN 2.2:
+  Se compara la dirección completa y normalizada.
+  Ya no se marca una página solamente porque comparte
+  el mismo dominio con otra dirección denunciada.
+
+  Se conserva el protocolo, la ruta y los parámetros.
+  Se ignora únicamente el fragmento (#).
+*/
+
+function claveURLPhishing(url){
+  const copia=new URL(url.href);
+  copia.hash="";
+  copia.hostname=copia.hostname.toLowerCase();
+
+  if(copia.pathname.length>1){
+    copia.pathname=copia.pathname.replace(/\/+$/,"");
+  }
+
+  return copia.href.toLowerCase();
+}
+
 function buscarEnPhishTank(urlAnalizada){
   if(!baseDisponible||!Array.isArray(phishingDB)){
     return false;
   }
 
-  const buscada=urlAnalizada.href.toLowerCase();
-  const hostBuscado=urlAnalizada.hostname.toLowerCase();
+  const buscada=claveURLPhishing(urlAnalizada);
 
   return phishingDB.some(function(registro){
     if(!registro||typeof registro!=="object"){
@@ -729,20 +904,52 @@ function buscarEnPhishTank(urlAnalizada){
 
     const direccion=String(
       registro.url||registro.phish_url||registro.link||""
-    ).trim().toLowerCase();
+    ).trim();
 
-    if(!direccion){
-      return false;
-    }
+    if(!direccion)return false;
 
     try{
       const urlRegistro=normalizarURL(direccion);
-      return urlRegistro.href.toLowerCase()===buscada||
-        urlRegistro.hostname.toLowerCase()===hostBuscado;
+
+      return claveURLPhishing(urlRegistro)===buscada;
+
     }catch(error){
-      return direccion===buscada;
+      return false;
     }
   });
+}
+
+/* =====================================================
+   DETECCIÓN DE SUPLANTACIÓN DE MARCAS
+===================================================== */
+
+function detectarSuplantacion(host){
+  const hostNormalizado=host.toLowerCase();
+
+  for(const marca of marcas){
+
+    const aparece=marca.indicadores.some(function(indicador){
+      return hostNormalizado.includes(indicador);
+    });
+
+    if(!aparece)continue;
+
+    const esOficial=marca.dominios.some(function(dominio){
+      return dominioOficial(hostNormalizado,dominio);
+    });
+
+    if(!esOficial){
+      return {
+        detectada:true,
+        marca:marca.nombre
+      };
+    }
+  }
+
+  return {
+    detectada:false,
+    marca:""
+  };
 }
 
 /* =====================================================
@@ -803,29 +1010,18 @@ function analizarDireccion(entrada){
     agregar(7,"El dominio contiene guiones que podrían utilizarse para imitar una marca.");
   }
 
-  for(const marca in marcas){
-    const mencionaMarca=host.includes(marca.replace(/\s+/g,""));
+  const suplantacion=detectarSuplantacion(host);
 
-    if(!mencionaMarca){
-      continue;
-    }
-
-    const dominios=marcas[marca];
-
-    const esOficial=dominios.some(function(dominio){
-      return dominioOficial(host,dominio);
-    });
-
-    if(!esOficial){
-      agregar(38,"Posible suplantación de "+marca.toUpperCase()+
-        ": el dominio no coincide con uno de sus dominios oficiales conocidos.");
-    }
-
-    break;
+  if(suplantacion.detectada){
+    agregar(
+      38,
+      "Posible suplantación de "+suplantacion.marca+
+      ": el dominio no coincide con uno de sus dominios oficiales conocidos."
+    );
   }
 
   if(buscarEnPhishTank(url)){
-    agregar(65,"La dirección coincide con un registro de la base local de phishing.");
+    agregar(65,"La dirección completa coincide con un registro de la base local de phishing.");
   }
 
   puntaje=limitarPuntaje(puntaje);
@@ -847,7 +1043,7 @@ function analizarDireccion(entrada){
 }
 
 /* =====================================================
-   BOTÓN ANALIZAR MENSAJE
+   ANÁLISIS DE MENSAJE
 ===================================================== */
 
 function ejecutarAnalisisMensaje(){
@@ -856,6 +1052,7 @@ function ejecutarAnalisisMensaje(){
   const texto=campo.value.trim();
 
   if(!texto){
+    ultimoAnalisisMensaje=null;
     resultado.innerHTML="<p>Primero pegá un mensaje para analizar.</p>";
     resultado.classList.add("visible");
     return;
@@ -863,8 +1060,16 @@ function ejecutarAnalisisMensaje(){
 
   try{
     const analisis=analizarTexto(texto);
+
+    ultimoAnalisisMensaje={
+      tipo:"Mensaje",
+      contenido:texto,
+      resultado:analisis
+    };
+
     mostrarResultado(resultado,analisis);
     guardarHistorial("Mensaje",texto,analisis);
+
   }catch(error){
     resultado.innerHTML="<p>No se pudo completar el análisis del mensaje. Intentá nuevamente.</p>";
     resultado.classList.add("visible");
@@ -873,7 +1078,7 @@ function ejecutarAnalisisMensaje(){
 }
 
 /* =====================================================
-   BOTÓN ANALIZAR ENLACE
+   ANÁLISIS DE ENLACE
 ===================================================== */
 
 function ejecutarAnalisisEnlace(){
@@ -882,6 +1087,7 @@ function ejecutarAnalisisEnlace(){
   const texto=campo.value.trim();
 
   if(!texto){
+    ultimoAnalisisEnlace=null;
     resultado.innerHTML="<p>Primero pegá un enlace para analizar.</p>";
     resultado.classList.add("visible");
     return;
@@ -889,11 +1095,84 @@ function ejecutarAnalisisEnlace(){
 
   try{
     const analisis=analizarDireccion(texto);
+
+    ultimoAnalisisEnlace={
+      tipo:"Enlace",
+      contenido:analisis.url,
+      resultado:analisis
+    };
+
     mostrarResultado(resultado,analisis);
     guardarHistorial("Enlace",analisis.url,analisis);
+
   }catch(error){
+    ultimoAnalisisEnlace=null;
     resultado.innerHTML="<p>⚠️ "+escaparHTML(error.message)+"</p>";
     resultado.classList.add("visible");
+  }
+}
+
+/* =====================================================
+   COMPARTIR RESULTADOS
+===================================================== */
+
+async function compartirTexto(tipo){
+  const ultimo=tipo==="Mensaje"
+    ? ultimoAnalisisMensaje
+    : ultimoAnalisisEnlace;
+
+  if(!ultimo){
+    alert("Primero analizá el contenido antes de compartir el resultado.");
+    return;
+  }
+
+  const resultado=ultimo.resultado;
+  const nivel=nivelRiesgo(resultado.puntaje);
+
+  const senales=resultado.senales.length
+    ? resultado.senales.map(function(senal){
+        return "• "+senal;
+      }).join("\n")
+    : "• No se detectaron señales sospechosas mediante las reglas utilizadas.";
+
+  const texto=[
+    "🛡️ ¿Es seguro? - Resultado del análisis",
+    "",
+    "Tipo: "+tipo,
+    "Contenido analizado:",
+    ultimo.contenido,
+    "",
+    nivel.titulo,
+    "Puntaje de riesgo: "+resultado.puntaje+"/100",
+    "",
+    resultado.resumen,
+    "",
+    "Señales detectadas:",
+    senales,
+    "",
+    "Análisis orientativo. No garantiza que el contenido sea legítimo."
+  ].join("\n");
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"¿Es seguro? - Resultado del análisis",
+        text:texto
+      });
+    }catch(error){
+      if(error.name!=="AbortError"){
+        console.warn(error);
+      }
+    }
+  }else if(navigator.clipboard&&window.isSecureContext){
+    try{
+      await navigator.clipboard.writeText(texto);
+      alert("Resultado completo copiado al portapapeles.");
+    }catch(error){
+      alert("No se pudo copiar el resultado.");
+    }
+  }else{
+    alert("Tu navegador no permite compartir directamente desde esta página.");
   }
 }
 
@@ -913,24 +1192,29 @@ function mostrarHistorial(){
   contenedor.innerHTML=historial.map(function(item){
     const nivel=nivelRiesgo(Number(item.puntaje)||0);
 
+    const aviso=item.contenidoCompleto
+      ? "Contenido completo guardado"
+      : "Contenido resumido por privacidad";
+
     return `
       <div class="historial-item">
         <div class="historial-titulo">
           ${escaparHTML(item.tipo)}:
-          ${escaparHTML(String(item.contenido).slice(0,110))}
+          ${escaparHTML(String(item.contenido||"").slice(0,110))}
         </div>
         <div class="historial-meta">
           ${escaparHTML(item.fecha||"")}
           · ${nivel.titulo}
           · ${Number(item.puntaje)||0}/100
+          <br>${aviso}
         </div>
         <div class="historial-acciones">
           <button type="button" class="btn-secundario"
-            data-accion="detalle" data-id="${item.id}">
+            data-accion="detalle" data-id="${escaparHTML(item.id)}">
             Ver detalle
           </button>
           <button type="button" class="btn-peligro"
-            data-accion="eliminar" data-id="${item.id}">
+            data-accion="eliminar" data-id="${escaparHTML(item.id)}">
             Eliminar
           </button>
         </div>
@@ -947,7 +1231,7 @@ function verDetalleHistorial(id){
   if(!item)return;
 
   const resultado={
-    puntaje:item.puntaje,
+    puntaje:Number(item.puntaje)||0,
     senales:Array.isArray(item.senales)?item.senales:[],
     resumen:item.resumen||""
   };
@@ -959,9 +1243,29 @@ function verDetalleHistorial(id){
   mostrarResultado(contenedor,resultado);
 
   if(item.tipo==="Mensaje"){
-    obtenerElemento("mensaje").value=item.contenido;
+    obtenerElemento("mensaje").value=item.contenido||"";
+
+    ultimoAnalisisMensaje={
+      tipo:"Mensaje",
+      contenido:item.contenido||"",
+      resultado:resultado
+    };
+
   }else{
-    obtenerElemento("enlace").value=item.contenido;
+    obtenerElemento("enlace").value=item.contenido||"";
+
+    ultimoAnalisisEnlace={
+      tipo:"Enlace",
+      contenido:item.contenido||"",
+      resultado:resultado
+    };
+  }
+
+  if(!item.contenidoCompleto){
+    const nota=document.createElement("p");
+    nota.className="nota";
+    nota.textContent="Por privacidad, este registro conserva solo un resumen del contenido original.";
+    contenedor.appendChild(nota);
   }
 
   contenedor.scrollIntoView({behavior:"smooth",block:"center"});
@@ -972,8 +1276,12 @@ function eliminarDelHistorial(id){
     return String(item.id)!==String(id);
   });
 
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(nuevoHistorial));
-  mostrarHistorial();
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(nuevoHistorial));
+    mostrarHistorial();
+  }catch(error){
+    alert("No se pudo actualizar el historial.");
+  }
 }
 
 function borrarTodoElHistorial(){
@@ -993,47 +1301,12 @@ function borrarTodoElHistorial(){
 }
 
 /* =====================================================
-   COMPARTIR
-===================================================== */
-
-async function compartirTexto(tipo,campoId){
-  const contenido=obtenerElemento(campoId).value.trim();
-
-  if(!contenido){
-    alert("No hay contenido para compartir.");
-    return;
-  }
-
-  const texto="¿Es seguro? - "+tipo+"\n\n"+contenido;
-
-  if(navigator.share){
-    try{
-      await navigator.share({
-        title:"¿Es seguro?",
-        text:texto
-      });
-    }catch(error){
-      if(error.name!=="AbortError"){
-        console.warn(error);
-      }
-    }
-  }else if(navigator.clipboard&&window.isSecureContext){
-    try{
-      await navigator.clipboard.writeText(texto);
-      alert("Texto copiado al portapapeles.");
-    }catch(error){
-      alert("No se pudo copiar el texto.");
-    }
-  }else{
-    alert("Tu navegador no permite compartir directamente desde esta página.");
-  }
-}
-
-/* =====================================================
-   INICIALIZACIÓN SEGURA DE LOS BOTONES
+   INICIALIZACIÓN DE LOS BOTONES
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded",function(){
+
+  migrarHistorialAnterior();
 
   obtenerElemento("btnAnalizarMensaje")
     .addEventListener("click",ejecutarAnalisisMensaje);
@@ -1046,6 +1319,7 @@ document.addEventListener("DOMContentLoaded",function(){
       obtenerElemento("mensaje").value="";
       obtenerElemento("resultadoMensaje").innerHTML="";
       obtenerElemento("resultadoMensaje").classList.remove("visible");
+      ultimoAnalisisMensaje=null;
     });
 
   obtenerElemento("btnBorrarEnlace")
@@ -1053,16 +1327,17 @@ document.addEventListener("DOMContentLoaded",function(){
       obtenerElemento("enlace").value="";
       obtenerElemento("resultadoEnlace").innerHTML="";
       obtenerElemento("resultadoEnlace").classList.remove("visible");
+      ultimoAnalisisEnlace=null;
     });
 
   obtenerElemento("btnCompartirMensaje")
     .addEventListener("click",function(){
-      compartirTexto("Mensaje","mensaje");
+      compartirTexto("Mensaje");
     });
 
   obtenerElemento("btnCompartirEnlace")
     .addEventListener("click",function(){
-      compartirTexto("Enlace","enlace");
+      compartirTexto("Enlace");
     });
 
   obtenerElemento("btnActualizarHistorial")
